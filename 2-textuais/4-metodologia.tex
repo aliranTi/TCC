@@ -1,17 +1,19 @@
 \chapter{Metodologia}
 \label{cap:metodologia}
 
+Este capítulo apresenta o delineamento metodológico da pesquisa e detalha as etapas de concepção, implementação e verificação da ferramenta desenvolvida, desde a preparação do modelo estrutural no \acrshort{FTOOL} até a validação computacional e a comparação com uma planilha eletrônica preexistente.
+
 \section{Visão geral da metodologia}
 
-Este trabalho caracteriza-se como uma pesquisa de natureza aplicada e abordagem quantitativa, centrada no desenvolvimento e na verificação de uma ferramenta computacional voltada à interpretação de modelos do \acrshort{FTOOL}, à análise estrutural e ao pré-dimensionamento de pontes treliçadas de palitos de picolé no contexto da \acrshort{CP3}. A avaliação da solução compreende testes automatizados de verificação das rotinas implementadas, um estudo de caso baseado no modelo bidimensional de uma face de ponte (\texttt{ponte.ftl}, composto por 10 nós e 19 barras) e uma comparação descritiva e quantitativa com uma planilha eletrônica de pré-dimensionamento preexistente.
+Do ponto de vista metodológico, este trabalho caracteriza-se como uma pesquisa de natureza aplicada — por visar à construção de uma solução computacional voltada a um problema prático concreto — e de abordagem quantitativa — por fundamentar-se na determinação e verificação numérica de esforços internos, índices de esbeltez, número de camadas e quantidades de palitos \cite{gil2022projetos,wazlawick2014metodologia}. O desenvolvimento concentra-se em uma ferramenta computacional voltada à interpretação de modelos do \acrshort{FTOOL}, à análise estrutural e ao pré-dimensionamento de pontes treliçadas de palitos de picolé no contexto da \acrshort{CP3} \cite{silva2024metodologia}. A avaliação da solução compreende testes automatizados de verificação das rotinas implementadas, um estudo de caso baseado no modelo bidimensional de uma face de ponte (\texttt{ponte.ftl}, composto por 10 nós e 19 barras) e uma comparação descritiva e quantitativa com uma planilha eletrônica de pré-dimensionamento preexistente.
 
-Este capítulo descreve os procedimentos empregados no desenvolvimento da ferramenta proposta. O processo foi organizado de modo a integrar a modelagem estrutural realizada no \acrshort{FTOOL} à interpretação computacional do arquivo \texttt{.ftl}, à análise da estrutura e ao pré-dimensionamento das barras de palitos. Por fim, essas etapas foram integradas a uma aplicação web destinada à apresentação dos resultados ao usuário.
+O processo de desenvolvimento foi organizado de modo a integrar a modelagem estrutural realizada no \acrshort{FTOOL} à interpretação computacional do arquivo \texttt{.ftl}, à análise da estrutura e ao pré-dimensionamento das barras de palitos. Por fim, essas etapas foram integradas a uma aplicação web destinada à apresentação dos resultados ao usuário.
 
 O \acrshort{FTOOL} é empregado como ferramenta de pré-processamento. Nele, o usuário define previamente a geometria da estrutura, as propriedades dos materiais e das seções, as condições de apoio e os carregamentos. Essas informações são armazenadas em um arquivo \texttt{.ftl}, utilizado como dado de entrada pela ferramenta desenvolvida neste trabalho.
 
-A partir desse arquivo, o sistema interpreta as informações armazenadas e reconstrói computacionalmente a topologia estrutural\footnote{Organização dos nós e dos elementos estruturais, incluindo suas relações de conectividade.}. O modelo resultante é então convertido para uma representação compatível com a biblioteca anaStruct, responsável pela solução do sistema estrutural e pela obtenção dos esforços internos, deslocamentos e reações de apoio.
+A partir desse arquivo, o sistema interpreta as informações armazenadas e reconstrói computacionalmente a topologia estrutural\footnote{Organização dos nós e dos elementos estruturais, incluindo suas relações de conectividade \cite{hibbeler2013analise,souza2024elementosfinitos}.}. O modelo resultante é então convertido para uma representação compatível com a biblioteca anaStruct, responsável pela solução do sistema estrutural e pela obtenção dos esforços internos, deslocamentos e reações de apoio.
 
-Os esforços axiais obtidos nessa etapa são posteriormente utilizados pelas rotinas de pré-dimensionamento. Para cada barra, são avaliadas separadamente as solicitações de tração e compressão, conforme os critérios apresentados na Fundamentação Teórica. A partir dessas verificações, estima-se a quantidade de camadas necessária à composição da seção e, considerando o comprimento de cada elemento, a quantidade física de palitos necessária para sua construção.
+Os esforços axiais obtidos nessa etapa são posteriormente utilizados pelas rotinas de pré-dimensionamento implementadas neste trabalho. Para cada barra, são avaliadas separadamente as solicitações de tração e compressão, conforme os critérios apresentados na Fundamentação Teórica \cite{abnt2022nbr7190,silva2024metodologia,silva2026ruptura}. A partir dessas verificações e da formulação de contabilização longitudinal adotada nesta pesquisa, estima-se a quantidade de camadas necessária à composição da seção e, considerando o comprimento de cada elemento, a quantidade física de palitos necessária para sua construção.
 
 Todo o processamento foi integrado a uma aplicação web. O arquivo \texttt{.ftl} é lido e processado no próprio navegador, e os resultados são apresentados por meio de representações gráficas, tabelas e um relatório de pré-dimensionamento. Dessa forma, o fluxo adotado pode ser sintetizado pelas etapas de pré-processamento no \acrshort{FTOOL}, interpretação do arquivo, análise estrutural, pré-dimensionamento e apresentação dos resultados, conforme ilustrado na Figura~\ref{fig:fluxo-metodologia}.
 
@@ -20,7 +22,7 @@ Todo o processamento foi integrado a uma aplicação web. O arquivo \texttt{.ftl
     \caption{Fluxo geral de processamento adotado na ferramenta desenvolvida.}
     \input{lib/figuras/fluxo-metodologia}
     \label{fig:fluxo-metodologia}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 \section{Pré-processamento do modelo no FTOOL}
@@ -36,12 +38,14 @@ A abordagem mantém separadas as etapas de definição e processamento do modelo
 
 \section{Interpretação do arquivo \texttt{.ftl}}
 
+Esta seção descreve o funcionamento do módulo responsável por ler o arquivo textual gerado pelo \acrshort{FTOOL}, reconstruir a conectividade entre nós e barras e normalizar as grandezas físicas antes da etapa de análise estrutural.
+
 \subsection{Leitura e identificação das informações}
 \label{sec:metodologia-parser}
 
-Após a definição do modelo no \acrshort{FTOOL}, o arquivo \texttt{.ftl} é submetido ao módulo responsável por sua interpretação. Foi desenvolvido, em Python, um parser\footnote{Componente de software responsável por interpretar dados em um formato estruturado e transformá-los em uma representação interna utilizável pelo programa.} capaz de processar arquivos correspondentes às versões 4.00 e 4.01 do formato e transformar as informações textuais em objetos utilizados nas etapas posteriores da aplicação.
+Após a definição do modelo no \acrshort{FTOOL}, o arquivo \texttt{.ftl} é submetido ao módulo responsável por sua interpretação. Foi desenvolvido, em Python, um \textit{parser}\footnote{Componente de software responsável por realizar a análise sintática de dados em um formato estruturado e transformá-los em uma representação interna utilizável pelo programa \cite{aho2008compiladores}.} capaz de processar arquivos correspondentes às versões 4.00 e 4.01 do formato e transformar as informações textuais em objetos utilizados nas etapas posteriores da aplicação.
 
-A implementação do parser foi desenvolvida a partir da análise de arquivos produzidos pelo \acrshort{FTOOL} e das informações disponíveis na documentação comunitária de engenharia reversa do formato apresentada por \citeonline{sanchez2026ftoolreverse}. Como o formato não representa todos os componentes estruturais da mesma maneira que são visualizados na interface do programa, foi necessário estabelecer procedimentos específicos para a identificação e reconstrução dessas informações.
+A implementação do \textit{parser} foi desenvolvida a partir da análise de arquivos produzidos pelo \acrshort{FTOOL} e das informações disponíveis na documentação comunitária de engenharia reversa do formato apresentada por \citeonline{sanchez2026ftoolreverse}. Como o formato não representa todos os componentes estruturais da mesma maneira que são visualizados na interface do programa, foi necessário estabelecer procedimentos específicos para a identificação e reconstrução dessas informações.
 
 O processo de interpretação do arquivo e reconstrução do modelo estrutural é apresentado de forma resumida na Figura~\ref{fig:fluxo-parser-ftl}.
 \begin{figure}[H]
@@ -49,7 +53,7 @@ O processo de interpretação do arquivo e reconstrução do modelo estrutural �
     \caption{Fluxo de interpretação e reconstrução do modelo a partir do arquivo \texttt{.ftl}.}
     \label{fig:fluxo-parser-ftl}
     \input{lib/figuras/fluxo-parser.tex}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 Durante a leitura, são identificados dados referentes aos materiais, às seções transversais, às barras, às condições de apoio e aos carregamentos nodais. A partir desses dados, é construído um modelo intermediário que preserva a geometria e as relações de conectividade necessárias à posterior conversão para o sistema de análise estrutural.
@@ -59,14 +63,14 @@ Durante a leitura, são identificados dados referentes aos materiais, às seçõ
 
 Uma das etapas necessárias à interpretação do arquivo consiste na reconstrução da topologia estrutural. No formato analisado, a conectividade não é obtida simplesmente a partir de uma relação independente de nós e barras. Parte das informações relativas aos nós encontra-se associada aos próprios blocos que representam os elementos estruturais.
 
-O parser identifica as extremidades das barras e utiliza suas coordenadas para reconstruir o conjunto de nós da estrutura. Extremidades geometricamente coincidentes são associadas a um mesmo nó, evitando a criação de entidades duplicadas. Na implementação foi adotada uma tolerância geométrica de \(1\,\mathrm{mm}\) para essa associação.
+O \textit{parser} identifica as extremidades das barras e utiliza suas coordenadas para reconstruir o conjunto de nós da estrutura. Extremidades geometricamente coincidentes são associadas a um mesmo nó, evitando a criação de entidades duplicadas. Na implementação foi adotada uma tolerância geométrica de \(1\,\mathrm{mm}\) para essa associação, critério escolhido por ser suficientemente amplo para absorver pequenas variações de arredondamento nas coordenadas gravadas pelo \acrshort{FTOOL} e, ao mesmo tempo, duas ordens de grandeza inferior aos comprimentos típicos das barras das pontes analisadas (da ordem de \(100\) a \(350\,\mathrm{mm}\)), evitando a fusão indevida de nós estruturalmente distintos.
 
 Também são preservadas as relações entre cada barra e seus nós de extremidade, bem como as informações de apoio e carregamento nodal identificadas durante a leitura. Como resultado dessa etapa, obtém-se uma representação explícita da estrutura contendo nós, barras e suas respectivas relações de conectividade.
 
 \subsection{Normalização das unidades}
 \label{subsec:normalizacao-unidades}
 
-Durante a interpretação, as grandezas extraídas do arquivo são normalizadas antes de serem utilizadas pelas demais etapas da aplicação. O modelo interno adota o \gls{SI}, utilizando metros para comprimentos, newtons para forças, pascals para módulo de elasticidade e as grandezas derivadas correspondentes.
+Durante a interpretação, as grandezas extraídas do arquivo são normalizadas antes de serem utilizadas pelas demais etapas da aplicação. O modelo interno adota o \gls{SI}, utilizando metros (\(\mathrm{m}\)) para comprimentos, newtons (\(\mathrm{N}\)) para forças, pascals (\(\mathrm{Pa}\)) para módulo de elasticidade e as grandezas derivadas correspondentes.
 
 Assim, valores de força e de propriedades armazenados no arquivo em unidades baseadas em quilonewtons são convertidos para suas respectivas unidades de base. Essa normalização permite que a conversão para o sistema de análise e as rotinas posteriores de cálculo utilizem uma convenção única de unidades, reduzindo a necessidade de conversões distribuídas ao longo da implementação.
 
@@ -75,34 +79,34 @@ Assim, valores de força e de propriedades armazenados no arquivo em unidades ba
 
 Após a interpretação do arquivo \texttt{.ftl} e a reconstrução da topologia, o modelo obtido é convertido para uma representação compatível com a biblioteca anaStruct. Essa etapa tem como objetivo utilizar as informações extraídas do \acrshort{FTOOL} para montar e resolver computacionalmente o sistema estrutural.
 
-A conversão utiliza a geometria das barras, as propriedades dos materiais e das seções, as condições de apoio e os carregamentos previamente identificados pelo parser. Como essas informações já foram normalizadas para o \gls{SI}, elas podem ser utilizadas no modelo de análise. Na aplicação web, antes da solução, o usuário também pode editar parâmetros de seções e materiais inicialmente obtidos do arquivo, conforme descrito na Seção~\ref{subsec:parametros-web}. Nesse caso, a conversão utiliza os valores ajustados para a execução corrente, preservando o arquivo \texttt{.ftl} original.
+A conversão utiliza a geometria das barras, as propriedades dos materiais e das seções, as condições de apoio e os carregamentos previamente identificados pelo \textit{parser}. Como essas informações já foram normalizadas para o \gls{SI}, elas podem ser utilizadas no modelo de análise. Na aplicação web, antes da solução, o usuário também pode editar parâmetros de seções e materiais inicialmente obtidos do arquivo, conforme descrito na Seção~\ref{subsec:parametros-web}. Nesse caso, a conversão utiliza os valores ajustados para a execução corrente, preservando o arquivo \texttt{.ftl} original.
 
 A anaStruct é responsável pela solução numérica da estrutura. Os resultados obtidos nessa etapa incluem esforços internos, deslocamentos e reações de apoio. Particularmente, os esforços axiais das barras são posteriormente utilizados pelas rotinas de pré-dimensionamento desenvolvidas neste trabalho. Dessa forma, a biblioteca é empregada como mecanismo de análise estrutural, enquanto as verificações relacionadas à quantidade de palitos são realizadas em uma etapa posterior pela própria ferramenta.
 
 \subsection{Conversão para o modelo da anaStruct}
 \label{subsec:conversao-anastruct}
 
-A conversão é realizada a partir do modelo intermediário produzido pelo parser. Inicialmente, é criado um sistema estrutural por meio da classe \texttt{SystemElements} da anaStruct. Em seguida, cada barra do modelo é adicionada ao sistema utilizando suas coordenadas de extremidade e suas propriedades de rigidez.
+A conversão é realizada a partir do modelo intermediário produzido pelo \textit{parser}. Inicialmente, é criado um sistema estrutural por meio da classe \texttt{SystemElements} da anaStruct. Em seguida, cada barra do modelo é adicionada ao sistema utilizando suas coordenadas de extremidade e suas propriedades de rigidez.
 
-Para cada elemento são determinadas as rigidezes axial e à flexão a partir das propriedades do material e da seção transversal. A rigidez axial é calculada pelo produto
+Para cada elemento, são calculadas a rigidez axial (\(k_a\)) e a rigidez à flexão (\(k_f\)) a partir das propriedades do material e da seção transversal \cite{hibbeler2013analise,vink2026anastruct}, expressas por
 
 \begin{equation}
-    EA = E A,
+    k_a = E A
 \end{equation}
 
-enquanto a rigidez à flexão é representada por
+e
 
 \begin{equation}
-    EI = E I,
+    k_f = E I,
 \end{equation}
 
 em que \(E\) corresponde ao módulo de elasticidade do material, \(A\) à área da seção transversal e \(I\) ao momento de inércia da seção.
 
 Os elementos identificados como barras de treliça são adicionados ao modelo por meio da função \texttt{add\_truss\_element()}. Quando o elemento apresenta rigidez à flexão, utiliza-se \texttt{add\_element()}, permitindo também a representação das liberações rotacionais identificadas nas extremidades da barra.
 
-Após a criação dos elementos, os nós reconstruídos pelo parser são associados aos nós gerados pela anaStruct a partir de suas coordenadas. Essa correspondência é mantida durante o processamento para permitir relacionar os resultados produzidos pela biblioteca aos identificadores da estrutura original.
+Após a criação dos elementos, os nós reconstruídos pelo \textit{parser} são associados aos nós gerados pela anaStruct a partir de suas coordenadas. Essa correspondência é mantida durante o processamento para permitir relacionar os resultados produzidos pela biblioteca aos identificadores da estrutura original.
 
-As condições de apoio são então convertidas de acordo com os graus de liberdade restringidos em cada nó. Apoios engastados, articulados, móveis e restrições elásticas são representados pelas funções correspondentes disponibilizadas pela biblioteca. De modo semelhante, os carregamentos nodais são transferidos para o modelo por meio das componentes de força horizontal, força vertical e momento, quando presentes.
+As condições de apoio são então convertidas de acordo com os graus de liberdade restringidos em cada nó. Apoios engastados, articulados, móveis e restrições elásticas são representados pelas funções correspondentes disponibilizadas pela biblioteca. De modo semelhante, os carregamentos nodais são transferidos para o modelo por meio das componentes de força horizontal, força vertical e momento, quando presentes \cite{vink2026anastruct}.
 
 \subsection{Obtenção dos resultados}
 \label{subsec:obtencao-resultados}
@@ -134,7 +138,7 @@ para a tração, e
 
 para a compressão.
 
-Por padrão (\texttt{use\_section\_geometry = True}), as dimensões da seção dos palitos são obtidas da seção retangular associada a cada barra no modelo importado do \acrshort{FTOOL}, adotando-se a maior dimensão transversal como largura \(b\) e a menor como espessura \(h\) (empilhamento das camadas pelas faces largas). Quando o arquivo contém definições homônimas que diferem apenas na capitalização e uma delas encontra-se incompleta — como ocorre no arquivo \texttt{ponte.ftl}, que registra uma seção \texttt{PALITO} com espessura nula e uma seção \texttt{palito} com dimensões completas de \(7,84\,\mathrm{mm}\times 1,85\,\mathrm{mm}\) —, o módulo seleciona automaticamente a definição válida equivalente. Alternativamente, quando a leitura geométrica da seção do arquivo é desabilitada, utilizam-se as dimensões nominais padrão configuradas no código (\(b = 8,58\,\mathrm{mm}\) e \(h = 1,94\,\mathrm{mm}\)), mantendo-se em ambos os casos o comprimento comercial padrão de \(L_p = 115\,\mathrm{mm}\). Esses valores constituem parâmetros adotados para o cálculo, e não medições experimentais de amostras físicas. Para a composição das barras, considera-se que a adição de camadas ocorre pela espessura do palito, de forma que uma seção composta\footnote{Seção transversal formada pela associação de dois ou mais componentes, representada conforme hipóteses específicas de interação entre eles.} por \(n\) camadas apresenta largura \(b\), altura \(H=nh\) e área \(A=nbh\).
+Por padrão (\texttt{use\_section\_geometry = True}), as dimensões da seção dos palitos são obtidas da seção retangular associada a cada barra no modelo importado do \acrshort{FTOOL}, adotando-se a maior dimensão transversal como largura \(b\) e a menor como espessura \(h\) (empilhamento das camadas pelas faces largas). Quando o arquivo contém definições homônimas que diferem apenas na capitalização e uma delas encontra-se incompleta — como ocorre no arquivo \texttt{ponte.ftl}, que registra uma seção \texttt{PALITO} com espessura nula e uma seção \texttt{palito} com dimensões completas de \(7,84\,\mathrm{mm}\times 1,85\,\mathrm{mm}\) —, o módulo seleciona automaticamente a definição válida equivalente. Alternativamente, quando a leitura geométrica da seção do arquivo é desabilitada, utilizam-se as dimensões nominais padrão configuradas no código (\(b = 8,58\,\mathrm{mm}\) e \(h = 1,94\,\mathrm{mm}\)), mantendo-se em ambos os casos o comprimento comercial padrão de \(L_p = 115\,\mathrm{mm}\). Esses valores constituem parâmetros adotados para o cálculo, e não medições experimentais de amostras físicas. Para a composição das barras, considera-se que a adição de camadas ocorre pela espessura do palito, de forma que uma seção composta\footnote{Seção transversal formada pela associação de dois ou mais componentes, representada conforme hipóteses específicas de interação entre eles \cite{hibbeler2018resistencia,abnt2022nbr7190}.} por \(n\) camadas apresenta largura \(b\), altura \(H=nh\) e área \(A=nbh\).
 
 Na interface web, parâmetros de seção e de material podem ser ajustados para cada execução, assim como as propriedades e os critérios adotados nas verificações de resistência e estabilidade. A Tabela~\ref{tab:parametros-pre-dimensionamento} sintetiza os parâmetros adotados na configuração de referência do estudo de caso (\texttt{ponte.ftl}).
 
@@ -142,7 +146,9 @@ Na interface web, parâmetros de seção e de material podem ser ajustados para 
     \centering
     \caption{Parâmetros geométricos, mecânicos e normativos utilizados na execução de referência do estudo de caso (\texttt{ponte.ftl}).}
     \label{tab:parametros-pre-dimensionamento}
-    \small
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \resizebox{\textwidth}{!}{%
     \begin{tabular}{llrl}
         \hline
         \textbf{Parâmetro} & \textbf{Símbolo} & \textbf{Valor} & \textbf{Origem / Observação} \\
@@ -162,8 +168,9 @@ Na interface web, parâmetros de seção e de material podem ser ajustados para 
         Fator de comprimento efetivo & \(K\) & \(1,0\) & Configuração padrão (\(L_e = K L\)) \\
         Fatores de força (comp. e tração) & \(\gamma_c,\,\gamma_t\) & \(1,0\text{ e }1,0\) & Configuração padrão da ferramenta \\
         \hline
-    \end{tabular}
-    \fonte{Elaborado pelo autor.}
+    \end{tabular}%
+    }
+    \fonte{Elaborado pelo autor (2026).}
 \end{table}
 
 As verificações de tração e compressão são realizadas independentemente. Quando uma barra apresenta solicitações relevantes nos dois sentidos, é adotada a quantidade de camadas correspondente à condição mais restritiva. Além dos critérios resistentes, foi estabelecido um número mínimo de três camadas para todas as barras, conforme o padrão construtivo adotado neste trabalho.
@@ -185,14 +192,14 @@ em que \(h\) representa a espessura de um palito, e a tensão normal corresponde
     \sigma_t = \frac{N_t}{A}.
 \end{equation}
 
-A tensão calculada é então comparada à resistência média à tração paralela às fibras (\(f_{t0,m}\)) adotada no modelo, cujo valor padrão é \(66,0\,\mathrm{MPa}\). Na implementação, a solicitação de tração é multiplicada por um fator configurável (\(\gamma_t\)), de valor padrão \(1,0\), antes do cálculo da tensão. A seção é considerada suficiente quando a tensão atuante é estritamente inferior à resistência estabelecida (\(\sigma_t < f_{t0,m}\)). Cabe registrar que, diferentemente da verificação à compressão — que emprega a resistência de cálculo \(f_{c0,d}\) obtida a partir de \(k_{mod}\) e \(\gamma_w\) e o critério \(\eta \leq 1\) —, a rotina de tração compara diretamente a tensão solicitante ao parâmetro \(f_{t0,m}\) configurado, preservando a formulação do código de referência. Caso a condição não seja atendida, o número de camadas é incrementado e a verificação é repetida.
+A tensão calculada é então comparada à resistência média à tração paralela às fibras (\(f_{t0,m}\)) adotada no modelo, cujo valor padrão de \(66,0\,\mathrm{MPa}\) corresponde ao parâmetro de referência empregado na planilha e na prática de projeto da \acrshort{CP3} \cite{silva2024metodologia}. Na implementação desenvolvida neste trabalho, a solicitação de tração é multiplicada por um fator configurável (\(\gamma_t\)), definido com valor padrão \(1,0\), antes do cálculo da tensão \cite{hibbeler2018resistencia}. A seção é considerada suficiente quando a tensão atuante é estritamente inferior à resistência estabelecida (\(\sigma_t < f_{t0,m}\)). Cabe registrar que, diferentemente da verificação à compressão — que emprega a resistência de cálculo \(f_{c0,d}\) obtida a partir de \(k_{mod}\) e \(\gamma_w\) e o critério \(\eta \leq 1\) conforme a \acrshort{ABNT} \acrshort{NBR} 7190-1:2022 \cite{abnt2022nbr7190} —, a rotina de tração compara diretamente a tensão solicitante ao parâmetro \(f_{t0,m}\) configurado, preservando a formulação adotada no código de referência deste estudo. Caso a condição não seja atendida, o número de camadas é incrementado e a verificação é repetida.
 
-O procedimento resulta na menor quantidade de camadas que satisfaz o critério de tração. Posteriormente, esse valor é comparado à quantidade requerida pela verificação à compressão e ao número mínimo estabelecido pelo critério construtivo.
+O procedimento resulta na menor quantidade de camadas que satisfaz o critério de tração. Posteriormente, esse valor é comparado à quantidade requerida pela verificação à compressão e ao número mínimo estabelecido pelo critério construtivo adotado neste trabalho (Seção~\ref{subsec:metodologia-quantidade-palitos}).
 
 \subsection{Barras submetidas à compressão}
 \label{subsec:metodologia-compressao}
 
-Para as barras comprimidas, a solicitação utilizada corresponde à magnitude do menor esforço axial obtido na análise. A verificação considera a possibilidade de flambagem nos elementos esbeltos. Diferentemente da verificação à tração, o procedimento considera não apenas a tensão normal, mas também os efeitos relacionados à estabilidade do elemento.
+Para as barras comprimidas, a solicitação utilizada corresponde à magnitude do menor esforço axial obtido na análise. A verificação considera a possibilidade de flambagem nos elementos esbeltos \cite{hibbeler2018resistencia,silva2026ruptura}. Diferentemente da verificação à tração, o procedimento considera não apenas a tensão normal, mas também os efeitos relacionados à estabilidade do elemento \cite{abnt2022nbr7190,silva2026ruptura}.
 
 A quantidade necessária de camadas é determinada por um processo iterativo. Para cada valor de \(n\), são inicialmente calculadas as propriedades geométricas da seção composta. Considerando \(H=nh\), obtêm-se a área e os momentos de inércia em relação aos dois eixos principais:
 
@@ -210,7 +217,7 @@ e
     I_y = \frac{Hb^3}{12}.
 \end{equation}
 
-A partir dessas propriedades são calculados os raios de giração e os índices de esbeltez nos dois eixos. A força de compressão utilizada na tensão de cálculo também é multiplicada por um fator configurável (\(\gamma_c\)), igual a \(1,0\) na configuração padrão. O comprimento efetivo \(L_e = K L\) é determinado a partir do comprimento da barra e do fator de comprimento efetivo \(K\) adotado no modelo.
+A partir dessas propriedades são calculados os raios de giração e os índices de esbeltez nos dois eixos \cite{hibbeler2018resistencia}. Na implementação adotada neste trabalho, a força de compressão utilizada na tensão de cálculo também é multiplicada por um fator configurável (\(\gamma_c\)), igual a \(1,0\) na configuração padrão. O comprimento efetivo \(L_e = K L\) é determinado a partir do comprimento da barra e do fator de comprimento efetivo \(K\) adotado no modelo \cite{hibbeler2018resistencia,abnt2022nbr7190}.
 
 Na sequência, a partir do módulo de elasticidade médio na compressão paralela às fibras (\(E_{c0,m}\), de valor padrão \(13\,000\,\mathrm{MPa}\)), a rotina determina o módulo característico por \(E_{0,05} = 0,8\,E_{c0,m}\) (\(10\,400\,\mathrm{MPa}\)) e a resistência de cálculo por \(f_{c0,d} = (k_{mod,1}k_{mod,2})\,f_{c0,k}/\gamma_w\) (\(24,75\,\mathrm{MPa}\) na configuração padrão). Com esses parâmetros, são calculados os índices de esbeltez relativa e os respectivos coeficientes redutores de estabilidade \(k_{cx}\) e \(k_{cy}\), conforme a formulação apresentada na Fundamentação Teórica. Esses valores são utilizados para determinar as resistências efetivas consideradas em cada direção.
 
@@ -310,12 +317,12 @@ A arquitetura adotada para a integração entre a interface web e os módulos de
     \caption{Arquitetura de integração entre a interface web e os módulos de processamento executados no navegador.}
     \label{fig:arquitetura-web}
     \input{lib/figuras/arquitetura-web}
-    \fonte{Elaborado pelo autor.}
+    \fonte{Elaborado pelo autor (2026).}
 \end{figure}
 
 A execução do código Python no navegador é realizada por meio do Pyodide, que possibilita a utilização de módulos Python em ambiente \textit{WebAssembly}. Dessa forma, o processamento do arquivo estrutural ocorre no próprio dispositivo do usuário, sem a necessidade de envio do arquivo \texttt{.ftl} para um servidor da aplicação.
 
-Para evitar o bloqueio da interface durante as operações de leitura, análise e geração dos resultados, o ambiente Python é executado em um \textit{Web Worker}\footnote{Recurso dos navegadores que permite executar tarefas em uma linha de execução separada daquela responsável pela interface principal.}. A comunicação entre a interface e as rotinas Python é realizada por meio de mensagens contendo dados serializados em \gls{JSON}.
+Para evitar o bloqueio da interface durante as operações de leitura, análise e geração dos resultados, o ambiente Python é executado em um \textit{Web Worker}\footnote{Recurso dos navegadores padronizado na especificação HTML que permite executar tarefas em uma linha de execução separada daquela responsável pela interface principal \cite{whatwg2026workers}.}. A comunicação entre a interface e as rotinas Python é realizada por meio de mensagens contendo dados serializados em \gls{JSON} \cite{bray2017rfc8259}.
 
 \subsection{Integração entre a interface e o código Python}
 \label{subsec:integracao-pyodide}
@@ -344,7 +351,7 @@ As edições são verificadas quanto ao tipo numérico e aos intervalos admitido
 
 O fluxo de utilização da aplicação inicia-se com a seleção de um arquivo \texttt{.ftl} produzido pelo \acrshort{FTOOL}. O arquivo é lido em memória pelo navegador e submetido inicialmente a verificações relacionadas à extensão, ao tamanho e à versão do formato.
 
-Após essa validação inicial, o parser interpreta o conteúdo do arquivo e reconstrói o modelo estrutural. A geometria obtida é apresentada ao usuário em uma visualização preliminar, permitindo verificar se a estrutura selecionada corresponde à ponte que se deseja analisar antes da execução das etapas de cálculo.
+Após essa validação inicial, o \textit{parser} interpreta o conteúdo do arquivo e reconstrói o modelo estrutural. A geometria obtida é apresentada ao usuário em uma visualização preliminar, permitindo verificar se a estrutura selecionada corresponde à ponte que se deseja analisar antes da execução das etapas de cálculo.
 
 Após examinar a prévia, o usuário pode manter ou modificar os parâmetros de análise estrutural e de pré-dimensionamento, incluindo propriedades dos materiais, seções e critérios de verificação. Com a confirmação da ponte e dos parâmetros selecionados, a aplicação executa a análise estrutural e, posteriormente, as rotinas de pré-dimensionamento descritas nas seções anteriores. Os resultados são então organizados e apresentados pela interface, incluindo os esforços axiais das barras, a configuração deformada da estrutura e a quantidade estimada de palitos.
 
@@ -352,23 +359,23 @@ Além das representações gráficas, são disponibilizados valores numéricos r
 
 Ao final do processamento, a aplicação disponibiliza também uma visualização consolidada dos resultados, reunindo os gráficos, o resumo da quantidade de palitos e os dados das barras. Essa etapa constitui o pós-processamento do fluxo adotado, transformando os resultados numéricos produzidos pelas rotinas de análise e pré-dimensionamento em informações destinadas à interpretação pelo usuário.
 
-Dessa forma, a aplicação web atua como camada de integração entre as etapas do procedimento. O \acrshort{FTOOL} permanece responsável pela preparação do modelo estrutural; o parser desenvolvido realiza sua interpretação; a anaStruct executa a análise numérica; as rotinas próprias efetuam o pré-dimensionamento; e a interface web organiza e apresenta os resultados ao usuário.
+Dessa forma, a aplicação web atua como camada de integração entre as etapas do procedimento. O \acrshort{FTOOL} permanece responsável pela preparação do modelo estrutural; o \textit{parser} desenvolvido realiza sua interpretação; a anaStruct executa a análise numérica; as rotinas próprias efetuam o pré-dimensionamento; e a interface web organiza e apresenta os resultados ao usuário.
 
 \section{Verificação da ferramenta}
 \label{sec:metodologia-verificacao}
 
-A verificação da ferramenta foi realizada em diferentes níveis, buscando avaliar separadamente a interpretação dos arquivos \texttt{.ftl}, a conversão do modelo estrutural, os resultados fornecidos pela análise, as rotinas de pré-dimensionamento e a integração entre os módulos da aplicação.
+A verificação da ferramenta foi realizada em diferentes níveis (testes de unidade, integração e regressão), buscando avaliar separadamente a interpretação dos arquivos \texttt{.ftl}, a conversão do modelo estrutural, os resultados fornecidos pela análise, as rotinas de pré-dimensionamento e a integração entre os módulos da aplicação \cite{delamaro2016teste}.
 
-Para isso, foram utilizados arquivos de teste produzidos no \acrshort{FTOOL} e casos estruturais com resultados conhecidos ou passíveis de determinação independente. Também foram implementados testes automatizados em Python, permitindo verificar o comportamento das rotinas após alterações no código e reduzir a ocorrência de regressões durante o desenvolvimento.
+Para isso, foram utilizados arquivos de teste produzidos no \acrshort{FTOOL} e casos estruturais com resultados conhecidos ou passíveis de determinação independente. Também foram implementados testes automatizados em Python, utilizando o módulo \texttt{unittest}, permitindo verificar sistematicamente o comportamento das rotinas após alterações no código e reduzir a ocorrência de regressões durante o desenvolvimento \cite{delamaro2016teste}.
 
 \subsection{Verificação da interpretação do modelo}
 \label{subsec:verificacao-parser}
 
-A interpretação dos arquivos foi verificada por meio de modelos contendo diferentes geometrias, seções e condições estruturais. Os dados reconstruídos pelo parser foram avaliados quanto à quantidade de nós e barras, às coordenadas, à conectividade dos elementos e às propriedades das seções transversais.
+A interpretação dos arquivos foi verificada por meio de modelos contendo diferentes geometrias, seções e condições estruturais. Os dados reconstruídos pelo \textit{parser} foram avaliados quanto à quantidade de nós e barras, às coordenadas, à conectividade dos elementos e às propriedades das seções transversais.
 
-Também foi verificada a equivalência entre diferentes formas de entrada do mesmo arquivo. A leitura diretamente a partir do arquivo, a partir de seu conteúdo textual e a partir de sua representação em bytes deve produzir a mesma representação interna da estrutura. Essa verificação é particularmente relevante porque, na aplicação web, o conteúdo do arquivo é processado diretamente em memória.
+Também foi verificada a equivalência entre diferentes formas de entrada do mesmo arquivo, aplicando-se uma relação de teste metamórfico \cite{chen2018metamorphic} combinada ao particionamento em classes de equivalência dos meios de entrada \cite{delamaro2016teste}: a leitura diretamente a partir do arquivo em disco, a partir de seu conteúdo textual (\textit{string}) e a partir de sua representação em \textit{bytes} deve produzir rigorosamente a mesma representação interna serializada da estrutura. Essa verificação é particularmente relevante porque, na aplicação web, o conteúdo do arquivo é processado diretamente em memória.
 
-As propriedades geométricas das seções retangulares também foram verificadas independentemente. Para uma seção definida por largura \(b\) e altura \(h\), os valores produzidos pelo parser foram comparados às relações
+As propriedades geométricas das seções retangulares também foram verificadas independentemente. Para uma seção definida por largura \(b\) e altura \(h\), os valores produzidos pelo \textit{parser} foram comparados às relações
 
 \begin{equation}
     A = bh
@@ -385,9 +392,9 @@ permitindo verificar tanto a interpretação das dimensões quanto sua represent
 \subsection{Verificação da análise estrutural}
 \label{subsec:verificacao-analise}
 
-A etapa de análise foi verificada por meio de relações de equilíbrio e de casos com solução analítica conhecida. Para os modelos analisados, foi avaliado o equilíbrio global entre as cargas externas aplicadas e as reações de apoio calculadas, considerando separadamente as componentes horizontal e vertical.
+A etapa de análise foi verificada por meio de relações de equilíbrio e de casos com solução analítica conhecida (oráculos analíticos). Para os modelos analisados, foi avaliado o equilíbrio global entre as cargas externas aplicadas e as reações de apoio calculadas, considerando separadamente as componentes horizontal, vertical e de momento.
 
-Como verificação complementar do tratamento de elementos com rigidez à flexão, foi implementado um caso de teste automatizado e independente, representando uma viga em balanço com uma extremidade engastada e uma força concentrada aplicada na extremidade livre. Esse caso não representa a ponte analisada neste trabalho; sua finalidade é verificar a conversão e a análise de elementos do tipo viga pelo caminho que utiliza a função \texttt{add\_element()}. O deslocamento vertical na extremidade livre foi comparado ao valor obtido pela expressão analítica
+Como verificação complementar do tratamento de elementos com rigidez à flexão, foi implementado um caso de teste automatizado e independente \cite{delamaro2016teste}, representando uma viga em balanço com uma extremidade engastada e uma força concentrada aplicada na extremidade livre. Esse caso não representa a ponte analisada neste trabalho; sua finalidade é verificar a conversão e a análise de elementos do tipo viga pelo caminho que utiliza a função \texttt{add\_element()}. O deslocamento vertical na extremidade livre foi comparado ao valor obtido pela expressão analítica da teoria clássica de flexão \cite{hibbeler2018resistencia}:
 
 \begin{equation}
     \delta =
@@ -396,40 +403,40 @@ Como verificação complementar do tratamento de elementos com rigidez à flexã
 
 em que \(P\) representa a força aplicada, \(L\) o comprimento do elemento, \(E\) o módulo de elasticidade e \(I\) o momento de inércia da seção. Essa expressão é utilizada exclusivamente nesse caso auxiliar e não se aplica às barras da ponte, que são representadas como elementos de treliça, sem consideração de rigidez à flexão.
 
-Para os modelos de treliça utilizados no desenvolvimento, também foram verificados valores de esforços axiais que podem ser obtidos a partir das condições de equilíbrio da estrutura. Dessa forma, buscou-se avaliar não apenas a execução da biblioteca anaStruct, mas também a correspondência entre o modelo reconstruído a partir do arquivo \texttt{.ftl} e o sistema efetivamente submetido à análise.
+Para os modelos de treliça utilizados no desenvolvimento, também foram verificados valores de esforços axiais que podem ser obtidos a partir das condições de equilíbrio da estrutura, além de uma relação metamórfica de proporcionalidade linear na qual a duplicação do módulo de elasticidade \(E\) deve reduzir exatamente à metade o deslocamento nodal calculado \cite{chen2018metamorphic}. Dessa forma, buscou-se avaliar não apenas a execução da biblioteca anaStruct, mas também a correspondência entre o modelo reconstruído a partir do arquivo \texttt{.ftl} e o sistema efetivamente submetido à análise.
 
 \subsection{Verificação do pré-dimensionamento}
 \label{subsec:verificacao-pre-dimensionamento}
 
-As rotinas de pré-dimensionamento foram verificadas por meio de casos controlados nos quais as condições de resistência e de esbeltez poderiam ser avaliadas individualmente. Para elementos comprimidos, foram testadas configurações em que a resistência à compressão era satisfeita, mas o limite de esbeltez era ultrapassado. Nesses casos, a seção deve ser rejeitada mesmo quando seu índice de utilização resistente é inferior à unidade.
+As rotinas de pré-dimensionamento foram verificadas por meio de testes funcionais baseados em particionamento em classes de equivalência e análise de valor limite \cite{delamaro2016teste}, nos quais as condições de resistência e de esbeltez puderam ser avaliadas individualmente. Para elementos comprimidos, foram testadas configurações em que a resistência à compressão era satisfeita (\(\eta < 1\)), mas o limite de esbeltez era ultrapassado — isoladamente no eixo \(x\), isoladamente no eixo \(y\) e simultaneamente em ambos os eixos. Nesses casos, a seção deve ser rejeitada mesmo quando seu índice de utilização resistente é inferior à unidade.
 
-Também foi verificado o comportamento da rotina no limite
+Para avaliar o comportamento da rotina na fronteira de esbeltez
 
 \begin{equation}
     \lambda = 140,
 \end{equation}
 
-de modo a assegurar que valores iguais ao limite sejam aceitos e valores superiores sejam rejeitados. A busca iterativa pelo número de camadas foi avaliada verificando-se se novas camadas são adicionadas enquanto os critérios de resistência ou estabilidade não são atendidos.
+aplicou-se a técnica de análise de valor limite \cite{delamaro2016teste}, testando-se diretamente os valores \(\lambda = 139,999\) (válido), \(\lambda = 140,0\) (limite inclusivo válido) e \(\lambda = 140,001\) (inválido), de modo a assegurar que valores iguais ao limite sejam aceitos e valores superiores sejam rejeitados. A busca iterativa pelo número de camadas foi avaliada verificando-se se novas camadas são adicionadas enquanto os critérios de resistência ou estabilidade não são atendidos, bem como se uma exceção controlada é lançada quando a largura fixa inviabiliza o atendimento ao limite de esbeltez.
 
-O critério construtivo de três camadas mínimas também foi incluído nos testes. Assim, mesmo em barras com esforços reduzidos ou nulos, a quantidade resultante não deve ser inferior ao mínimo estabelecido para a composição construtiva adotada neste trabalho.
+O critério construtivo de três camadas mínimas também foi incluído nos testes por meio de particionamento em classes de equivalência de solicitação (esforço nulo, tração reduzida e compressão reduzida) \cite{delamaro2016teste}. Assim, mesmo em barras com esforços reduzidos ou nulos, a quantidade resultante não deve ser inferior ao mínimo estabelecido para a composição construtiva adotada neste trabalho. Verificou-se ainda, por relação metamórfica de invariância \cite{chen2018metamorphic}, que a inversão da orientação entre largura e espessura da seção no arquivo \texttt{.ftl} preserva inalteradas as quantidades estimadas de camadas e palitos (empilhamento pelas faces largas).
 
-Para modelos completos, foram verificadas ainda a quantidade de camadas obtida para cada elemento, a quantidade física de palitos calculada a partir dos comprimentos das barras e a aprovação das verificações correspondentes. Esses valores são mantidos como referências em testes de regressão, permitindo identificar alterações inesperadas nos resultados após modificações na implementação.
+Para modelos completos, foram verificadas ainda a quantidade de camadas obtida para cada elemento, a quantidade física de palitos calculada a partir dos comprimentos das barras e a aprovação das verificações correspondentes. Esses valores são mantidos como referências em testes de regressão \cite{delamaro2016teste}, permitindo identificar alterações inesperadas nos resultados após modificações na implementação.
 
 \subsection{Verificação da integração}
 \label{subsec:verificacao-integracao}
 
-Por fim, foram realizados testes sobre a comunicação entre as rotinas Python e a camada utilizada pela aplicação web. A representação obtida pela leitura em memória foi comparada à produzida pelo parser utilizado diretamente em Python, verificando-se a equivalência entre os dois fluxos de execução.
+Por fim, foram realizados testes sobre a comunicação entre as rotinas Python e a camada utilizada pela aplicação web. A representação obtida pela leitura em memória foi comparada à produzida pelo \textit{parser} utilizado diretamente em Python, verificando-se a equivalência entre os dois fluxos de execução.
 
-Também foi verificado se as operações de análise, pré-dimensionamento e geração do relatório retornam estruturas \gls{JSON} válidas e coerentes entre si. Os resultados numéricos utilizados no relatório são comparados aos resultados obtidos pelas operações individuais de análise e dimensionamento, evitando que diferentes etapas da interface apresentem informações provenientes de processamentos distintos.
+Também foi verificado se as operações de análise, pré-dimensionamento e geração do relatório retornam estruturas \gls{JSON} válidas e coerentes entre si, se a operação inicial de leitura mantém o carregamento preguiçoso sem importar previamente bibliotecas científicas (\texttt{numpy}, \texttt{anastruct} e \texttt{matplotlib}) e se valores fora dos domínios permitidos na edição de parâmetros (como valores negativos, booleanos, \texttt{NaN}, não inteiros ou sobreposição igual ao comprimento comercial) são rejeitados na fronteira da API segundo classes de equivalência inválidas \cite{delamaro2016teste}. Os resultados numéricos utilizados no relatório são comparados aos resultados obtidos pelas operações individuais de análise e dimensionamento, evitando que diferentes etapas da interface apresentem informações provenientes de processamentos distintos.
 
-As representações gráficas de esforços axiais e deslocamentos também foram submetidas a testes específicos. Essas verificações avaliam, entre outros aspectos, a correspondência entre as barras do modelo e os valores apresentados, a convenção de sinais e o comportamento da escala utilizada para representar a configuração deformada.
+As representações gráficas de esforços axiais e deslocamentos também foram submetidas a testes automatizados específicos, selecionados segundo os critérios de integridade visual-numérica, tratamento de pré-condições inválidas, relação metamórfica de escala e caso-limite nulo \cite{delamaro2016teste,chen2018metamorphic}. Para o diagrama de esforços axiais, verificou-se a igualdade entre o número de barras desenhadas e rotuladas e a quantidade de elementos do modelo, a correspondência dos identificadores e unidades, a distinção de sinais positivos (tração) e negativos (compressão) e o lançamento de erro ao tentar gerar o gráfico sem análise previamente resolvida. Para a configuração deformada, verificou-se a invariância dos deslocamentos numéricos após a plotagem, a manutenção da proporção geométrica unitária entre os eixos, o enquadramento completo das curvas na área visível, a duplicação exata das amplitudes desenhadas ao dobrar o fator visual de deformação (de \(0,04\) para \(0,08\)) e a ausência de deformação artificial no caso-limite de deslocamentos nulos.
 
 As verificações descritas avaliam a consistência da implementação e a correspondência entre os modelos de entrada, as formulações adotadas e os resultados computacionais. Entretanto, elas não representam, por si só, uma validação experimental do comportamento físico de uma ponte construída. As hipóteses relacionadas às propriedades da madeira, à solidarização entre camadas, às emendas e às condições reais de fabricação permanecem limitações do modelo de pré-dimensionamento e devem ser consideradas na interpretação dos resultados.
 
 \section{Procedimento de comparação com a planilha de pré-dimensionamento}
 \label{sec:metodologia-comparacao-planilha}
 
-Como procedimento complementar de avaliação, foi utilizada uma planilha eletrônica preexistente, empregada no pré-dimensionamento de uma ponte treliçada de palitos de picolé construída anteriormente ao desenvolvimento da ferramenta proposta. A planilha foi utilizada como referência de um procedimento de cálculo anterior, não constituindo um componente do software desenvolvido.
+Como procedimento complementar de avaliação, foi utilizada uma planilha eletrônica preexistente, proveniente do acervo interno de projeto de uma equipe participante da \acrshort{CP3} e empregada no pré-dimensionamento de uma ponte treliçada de palitos de picolé construída anteriormente ao desenvolvimento da ferramenta proposta. A planilha foi utilizada como referência de um procedimento de cálculo anterior, não constituindo um componente do software desenvolvido, tendo sua estrutura e fórmulas principais apresentadas na Seção~\ref{sec:resultados-comparacao}.
 
 O documento contém campos para inserção dos comprimentos e esforços axiais das barras, além de fórmulas destinadas à estimativa da quantidade de camadas e palitos necessários à composição dos elementos estruturais. Os cálculos são realizados a partir de parâmetros geométricos e resistentes previamente estabelecidos na planilha.
 

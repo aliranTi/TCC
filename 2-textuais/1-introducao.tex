@@ -3,7 +3,7 @@
 
 As competições de pontes de palitos de picolé aproximam os conceitos de análise estrutural da prática de projeto e construção, permitindo aos estudantes relacionar a geometria da ponte, o comportamento dos elementos e o consumo de material \cite{lamberti2025ponte,silva2024metodologia}. Nesse contexto, a \gls{CP3}, realizada na \gls{UFERSA}, campus Pau dos Ferros, promove a construção e o ensaio de pontes treliçadas de palitos, integrando atividades de ensino e pesquisa \cite{silva2026ruptura}.
 
-O projeto dessas pontes envolve a definição da geometria, dos carregamentos e dos apoios, além da análise dos esforços e da escolha da composição das barras \cite{silva2024metodologia}. Para apoiar a análise estrutural, o \gls{FTOOL} permite modelar estruturas planas e obter esforços internos e deslocamentos, recursos que auxiliam na compreensão do comportamento estrutural \cite{ftoolSobre}. Seu uso no ensino de Engenharia também é abordado por \citeonline{maciel2022ftool} e \citeonline{martha2022ftool}.
+O projeto dessas pontes envolve a definição da geometria, dos carregamentos e dos apoios, além da análise dos esforços e da escolha da composição das barras \cite{silva2024metodologia}. Para apoiar a análise estrutural, o \gls{FTOOL}\footnote{Disponível em: \url{https://portal.ftool.com.br/}.} permite modelar estruturas planas e obter esforços internos e deslocamentos, recursos que auxiliam na compreensão do comportamento estrutural \cite{ftoolSobre}. Seu uso no ensino de Engenharia também é abordado por \citeonline{maciel2022ftool} e \citeonline{martha2022ftool}.
 
 A partir dos esforços calculados, o pré-dimensionamento\footnote{Etapa de estimativa inicial das dimensões e da composição de elementos estruturais, considerando solicitações, propriedades dos materiais e critérios de verificação.} relaciona as solicitações das barras às propriedades do material e à seção adotada. No caso das pontes de palitos, essa etapa fornece uma estimativa da quantidade de material necessária à construção \cite{silva2024metodologia}. Entretanto, a utilização dos resultados da análise estrutural no pré-dimensionamento exige etapas adicionais de interpretação e cálculo, que precisam ser revistas quando ocorrem alterações no modelo da estrutura. A integração computacional dessas etapas pode reduzir a repetição de cálculos e facilitar a avaliação de diferentes configurações estruturais durante o processo de projeto.
 
@@ -12,12 +12,21 @@ Diante desse cenário, este trabalho propõe uma ferramenta web capaz de interpr
 \section{Problema de pesquisa}
 \label{sec:problema-pesquisa}
 
-Embora a análise estrutural forneça informações sobre os esforços atuantes nos elementos da estrutura, a estimativa da quantidade de palitos exige etapas adicionais de interpretação e pré-dimensionamento. Quando realizadas manualmente, essas etapas precisam ser revistas a cada alteração do modelo, aumentando a repetição de cálculos e dificultando a comparação entre diferentes alternativas de projeto. O problema abordado consiste, assim, na necessidade de integrar o modelo elaborado no \gls{FTOOL} às etapas posteriores de análise e pré-dimensionamento da ponte.
+Embora a análise estrutural forneça informações sobre os esforços atuantes nos elementos da estrutura, a estimativa da quantidade de palitos exige etapas adicionais de interpretação e pré-dimensionamento. Na prática, o impacto dessa desconexão manifesta-se na necessidade de transcrever manualmente comprimentos e esforços do \gls{FTOOL} para planilhas ou cálculos auxiliares, elevando a suscetibilidade a erros de digitação e conversão de unidades, aumentando o retrabalho a cada ajuste geométrico e limitando o tempo disponível para que as equipes comparem diferentes alternativas de projeto durante a competição. O problema abordado consiste, assim, na necessidade de integrar o modelo elaborado no \gls{FTOOL} às etapas posteriores de análise e pré-dimensionamento da ponte.
 
 Nesse sentido, estabelece-se a seguinte questão de pesquisa: \textit{Como integrar a interpretação de modelos do \gls{FTOOL} à análise e ao pré-dimensionamento de pontes de palitos em uma ferramenta web acessível aos participantes da \gls{CP3}?}
 
+\section{Justificativa}
+\label{sec:justificativa}
+
+A realização deste trabalho justifica-se sob os pontos de vista acadêmico, prático e tecnológico. No âmbito acadêmico e pedagógico, a \gls{CP3} integra estudantes de diferentes períodos na aplicação prática de conceitos de análise estrutural e resistência dos materiais \cite{silva2024metodologia,silva2026ruptura}; ao reduzir o esforço repetitivo de transferência manual de dados entre o \gls{FTOOL} e o pré-dimensionamento, a ferramenta permite que os participantes concentrem sua atenção na compreensão do comportamento estrutural, na avaliação da estabilidade das barras comprimidas e no refinamento da geometria da ponte.
+
+Sob a perspectiva prática e tecnológica, a disponibilização da solução em ambiente web, executada localmente no navegador sem necessidade de instalação de ambientes Python ou dependências científicas, amplia a acessibilidade para as equipes da competição e demonstra uma aplicação concreta da interdisciplinaridade entre Tecnologia da Informação e Engenharia Civil. Além disso, a explicitação das formulações e dos parâmetros configuráveis promove maior transparência e reprodutibilidade nas estimativas de material em comparação com planilhas empíricas preexistentes.
+
 \section{Objetivos}
 \label{sec:objetivos}
+
+Com o propósito de responder à questão de pesquisa apresentada, esta seção estabelece o objetivo geral do trabalho e os objetivos específicos necessários para o seu cumprimento.
 
 \subsection{Objetivo geral}
 \label{subsec:objetivo-geral}
@@ -42,4 +51,7 @@ Para alcançar o objetivo geral, são definidos os seguintes objetivos específi
 
 Além deste capítulo introdutório, o trabalho está organizado da seguinte forma. O Capítulo~\ref{cap:fundamentacao-teorica} apresenta a fundamentação teórica necessária à compreensão do trabalho, abordando conceitos relacionados às pontes treliçadas, à análise estrutural, ao comportamento de elementos submetidos à tração e à compressão e às ferramentas computacionais empregadas. O Capítulo~\ref{cap:trabalhos-relacionados} discute os trabalhos relacionados à temática estudada e apresenta uma síntese comparativa com a proposta. O Capítulo~\ref{cap:metodologia} descreve a metodologia adotada, abrangendo o processo de interpretação dos arquivos do \gls{FTOOL}, a reconstrução do modelo estrutural, a integração com as rotinas de análise, o método de pré-dimensionamento, o desenvolvimento da aplicação web e os procedimentos de verificação. O Capítulo~\ref{cap:resultados} apresenta e discute os resultados obtidos, incluindo as verificações realizadas, a comparação com uma planilha preexistente e as limitações identificadas. Por fim, o Capítulo~\ref{cap:conclusoes-e-trabalhos-futuros} reúne as conclusões e as possibilidades de trabalhos futuros.
 
-Durante a elaboração deste trabalho, as ferramentas de inteligência artificial generativa ChatGPT-6Astra e Gemini 4 Neon foram utilizadas como apoio à escrita e revisão do texto e à pesquisa de trabalhos relacionados ao tema abordado.
+\section{Uso de ferramentas de inteligência artificial generativa}
+\label{sec:uso-ia-generativa}
+
+Durante a elaboração deste trabalho, as ferramentas de inteligência artificial generativa ChatGPT-6Astra e Gemini 4 Neon foram utilizadas como apoio à escrita e revisão do texto e à pesquisa de trabalhos relacionados ao tema abordado. Todo o conteúdo técnico, os resultados numéricos, as citações bibliográficas e o código-fonte desenvolvidos foram revisados e validados pelo autor.

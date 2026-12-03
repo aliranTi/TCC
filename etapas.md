@@ -1,6 +1,6 @@
 # Etapas do TCC
 
-Última atualização: 19/11/2026.
+Última atualização: 03/12/2026.
 
 Este arquivo serve como roteiro de execução do TCC. A ideia é consultar esta página antes de começar uma nova sessão de escrita para saber **o que fazer agora**, **o que ainda falta** e **quando uma etapa pode ser considerada concluída**.
 
@@ -42,13 +42,17 @@ O código é o meio utilizado para resolver o problema, não o objeto principal 
 - [x] Resultados escritos.
 - [x] Conclusão escrita.
 - [x] Resumo e abstract finais redigidos.
-- [x] Revisão final de texto, referências e formatação.
+- [x] Revisão final de texto, referências e formatação (pré-banca).
+- [x] Levantamento completo das 121 anotações da banca (`TCC-Atualizado-revAlyssonMilanez.pdf`) em `levantamento-anotacoes-banca.md`.
+- [x] Plano detalhado de correções (1:1) elaborado em `plano-correcoes-tcc.md`.
+- [ ] Correções pós-banca aplicadas e verificadas nos arquivos LaTeX (`ANN-001` a `ANN-121`).
+- [ ] Recompilação final e conferência visual do PDF para entrega oficial.
 
 ### Prioridade atual
 
-**Revisão final do documento completo.**
+**Etapa de correções pós-banca (`ANN-001` a `ANN-121`).**
 
-Todos os capítulos textuais (Capítulos 1 a 6), elementos pré-textuais (Resumo, Abstract, listas) e o Apêndice A estão redigidos e integrados. A etapa atual concentra-se na revisão final de detalhes textuais, conferência de metadados bibliográficos pendentes e preenchimento dos dados da banca para defesa.
+As 121 anotações do revisor da banca em `TCC-Atualizado-revAlyssonMilanez.pdf` (distribuídas em 53 das 80 páginas) foram extraídas em `levantamento-anotacoes-banca.md` e organizadas em um plano ponto a ponto em `plano-correcoes-tcc.md` (71 itens de prioridade alta, 47 de prioridade média e 3 de prioridade baixa). A etapa atual consiste em revisar cada encaminhamento com base nesse plano, aplicar as alterações por arquivo-fonte e recompilar o PDF final para entrega oficial.
 
 ### Acompanhamento
 
@@ -698,7 +702,22 @@ Executar nesta ordem:
 17. [x] revisar referências;
 18. [x] revisar figuras e tabelas;
 19. [x] revisar formatação;
-20. [ ] compilar e ler o PDF completo como se fosse o avaliador.
+20. [x] compilar o PDF e submeter à revisão da banca.
+
+## Etapa atual — Correções pós-banca (`plano-correcoes-tcc.md`)
+
+Executar por arquivo-fonte com base em `levantamento-anotacoes-banca.md` e `plano-correcoes-tcc.md`:
+
+21. [x] **`documento.tex` e `lib/ufersatex.sty`** (6 itens: `ANN-001`–`ANN-005`, `ANN-007`): corrigido nome do curso para *Interdisciplinar em Tecnologia da Informação* / *Bacharel Interdisciplinar em Tecnologia da Informação* (Capa, Folha de Rosto e Folha de Aprovação), padronizada IES da banca como `(UFERSA)` e mantido o plural ABNT em Lista de Quadros;
+22. [x] **`1-pre-textuais/resumo.tex` e `abstract.tex`** (1 item: `ANN-006`): incluído o delineamento inicial de contexto (CP3 / pontes de palitos) e problema atacado antes da apresentação da ferramenta;
+23. [x] **`2-textuais/1-introducao.tex`** (5 itens: `ANN-008`–`ANN-012`): inserida nota de rodapé com link do FTOOL, incluída a seção de Justificativa, explicitado o impacto das etapas manuais, adicionado texto introdutório entre `1.2` e `1.2.1` e criada a seção específica `1.4 Uso de ferramentas de inteligência artificial generativa`;
+24. [x] **`2-textuais/2-fundamentacao-teorica.tex`** (37 itens: `ANN-013`–`ANN-049`): inseridas citações bibliográficas em todos os trechos marcados com `"referência?"`/`"referências?"` (incluindo Equação 2.1 e notas de rodapé 2 e 3) e esclarecido o escopo da representação bidimensional (`ANN-025`);
+25. [x] **`2-textuais/3-trabalhos-relacionados.tex`** (4 itens: `ANN-050`–`ANN-053`): referenciada treliça tipo Warren (`hibbeler2013analise`), aplicado itálico em `Professional Truss Suite` e `framework` e atualizada a fonte do Quadro 1 com `(2026)`;
+26. [x] **`2-textuais/4-metodologia.tex`** (45 itens: `ANN-054`–`ANN-098`): inseridos textos introdutórios em `4→4.1` e `4.3→4.3.1`, fundamentada pesquisa aplicada/quantitativa (`gil2022projetos`, `wazlawick2014metodologia`), inseridas referências pendentes (inclusive notas 4–7), aplicado itálico em `parser`, justificada tolerância de `1 mm`, ajustada grafia SI (`metros (m)`, `newtons (N)`, `pascals (Pa)`), corrigidas equações tautológicas para `k_a = EA` e `k_f = EI`, ajustada largura da Tabela 1 com `\resizebox{\textwidth}{!}`, nomeadas e detalhadas técnicas de teste (AVL, particionamento em classes de equivalência, teste metamórfico, oráculo analítico e testes de regressão), documentada a origem da planilha e atualizadas as fontes com `(2026)`;
+27. [x] **`2-textuais/5-resultados.tex`** (19 itens: `ANN-099`–`ANN-117`): referenciada disponibilização pública de `ponte.ftl` no GitHub (também no Apêndice A), aplicado itálico em `parser` e `Web Worker`, detalhados os 36 testes automatizados em novo Quadro-resumo (`qua:sintese-testes`), explicada a origem exata da diferença de `0,001 N` (`l = 0,24999997 m` e `EI = 10^-14` na anaStruct), explicado o acréscimo empírico de 5 unidades na planilha, reestruturado fechamento da Seção 5.5, explicitada a contribuição na Seção 5.6 e atualizadas todas as fontes de Figuras, Tabelas e Quadros com `(2026)`;
+28. [x] **`2-textuais/6-conclusao.tex`** (4 itens: `ANN-118`–`ANN-121`): inserido parágrafo introdutório entre `6` e `6.1` e aplicado itálico em `Web Worker` e `parser`;
+29. [x] **`3-pos-textuais/referencias.bib`**: protegido o agnome `{Vieira Junior}, Niltom` em `rodriguessilva2022trelicadas` (`ANN-014`) e incluídas as 8 novas referências verificadas (`hibbeler2013analise`, `gil2022projetos`, `wazlawick2014metodologia`, `aho2008compiladores`, `bray2017rfc8259`, `whatwg2026workers`, `delamaro2016teste`, `chen2018metamorphic`);
+30. [ ] **Recompilação e conferência visual final**: compilar o PDF completo (`pdflatex` + `bibtex` + listas + `pdflatex` ×2), conferir margens da Tabela 1 e do novo Quadro 2 (`qua:sintese-testes`), equações 4.1–4.2, sumário, listas e paginação final, e atualizar a ficha catalográfica oficial para entrega.
 
 ---
 
@@ -799,3 +818,10 @@ Se um trecho não responder claramente a nenhuma dessas perguntas, verificar se 
 - Incluída a caracterização metodológica da pesquisa, a citação explícita à Figura de fluxo geral, a Tabela completa de parâmetros adotados no estudo de caso (`tab:parametros-pre-dimensionamento`) e o detalhamento da correção da referência de comprimento comercial na planilha em `4-metodologia.tex`.
 - Acrescentados em `5-resultados.tex` o equilíbrio global das reações de apoio ($1000,000\,\mathrm{N}$ em `n7` e `n8`), a síntese da execução dos 36 testes automatizados da suíte de verificação, a relação de correspondência $\mathrm{m}_i \leftrightarrow \mathrm{m}_{78+i}$ na abertura da seção de pré-dimensionamento e a verificação analítica passo a passo das barras `m4` (compressão, $n=17$ reprova e $n=18$ aprova) e `m8` (tração governada pelo mínimo construtivo de 3 camadas).
 - Incluída a resposta direta à questão de pesquisa e a síntese das evidências de verificação em `6-conclusao.tex`.
+
+## 03/12/2026 — Aplicação integral das correções pós-banca
+
+- Extraídas todas as 121 anotações da revisão da banca (`TCC-Atualizado-revAlyssonMilanez.pdf`, em 53 das 80 páginas) no levantamento página a página `levantamento-anotacoes-banca.md` e consolidadas 1:1 em `plano-correcoes-tcc.md`.
+- Aplicadas integralmente as correções correspondentes nos arquivos `documento.tex`, `lib/ufersatex.sty`, `1-pre-textuais/resumo.tex`, `1-pre-textuais/abstract.tex`, capítulos 1 a 6 (`2-textuais/`), `3-pos-textuais/apendices/apendice-a.tex` e `3-pos-textuais/referencias.bib`.
+- Verificação automatizada de integridade LaTeX aprovada: zero referências cruzadas órfãs, zero figuras/tabelas/quadros sem citação, zero chaves BibTeX faltantes ou não utilizadas, zero ocorrências sem itálico de `parser`/`Web Worker`/`framework` no texto corrido e zero legendas `\fonte` sem `(2026)`.
+- Pendente apenas a recompilação no editor LaTeX para inspeção visual final do PDF e substituição da ficha catalográfica oficial.

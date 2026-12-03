@@ -1,6 +1,8 @@
 \chapter{Conclusões e Trabalhos Futuros}
 \label{cap:conclusoes-e-trabalhos-futuros}
 
+Este capítulo sintetiza as principais conclusões obtidas ao longo do desenvolvimento e da verificação da ferramenta proposta, retoma a resposta à questão de pesquisa e aponta direções de continuidade para trabalhos futuros.
+
 \section{Conclusões}
 \label{sec:conclusoes}
 
@@ -14,13 +16,13 @@ Quanto ao pré-dimensionamento, foram implementadas rotinas para avaliar barras 
 
 No modelo utilizado para a avaliação, o pré-dimensionamento resultou em uma soma de 154 camadas distribuídas entre as 19 barras, com estimativa de 430 palitos para uma face da ponte. Considerando duas faces idênticas, a estimativa correspondeu a 860 palitos, sem incluir elementos adicionais de ligação transversal ou perdas de fabricação. Esses resultados demonstraram a capacidade da implementação de produzir estimativas individualizadas de material a partir dos esforços obtidos na análise estrutural.
 
-A integração das rotinas em uma aplicação web permitiu reunir a importação do arquivo \texttt{.ftl}, a visualização preliminar da geometria, a configuração dos parâmetros de cálculo e a consulta dos resultados em um único ambiente. A utilização do Pyodide possibilitou a execução das rotinas Python diretamente no navegador, enquanto o emprego de um Web Worker permitiu separar o processamento computacional das operações da interface.
+A integração das rotinas em uma aplicação web permitiu reunir a importação do arquivo \texttt{.ftl}, a visualização preliminar da geometria, a configuração dos parâmetros de cálculo e a consulta dos resultados em um único ambiente. A utilização do Pyodide possibilitou a execução das rotinas Python diretamente no navegador, enquanto o emprego de um \textit{Web Worker} permitiu separar o processamento computacional das operações da interface.
 
 A comparação com uma planilha eletrônica preexistente evidenciou diferenças entre as formulações de pré-dimensionamento e os procedimentos de contabilização do material. Mesmo após a adoção do mesmo comprimento comercial de palito, as estimativas apresentaram diferenças expressivas, associadas aos critérios e às hipóteses empregados em cada abordagem. Esses resultados ressaltam a importância de explicitar os parâmetros e as formulações utilizados nas estimativas, não sendo possível interpretar a diferença numérica, isoladamente, como evidência de maior precisão de um dos procedimentos.
 
 Apesar dos resultados obtidos, a ferramenta apresenta limitações relacionadas à modelagem bidimensional, às propriedades mecânicas adotadas para os palitos e à representação simplificada das seções compostas. O pré-dimensionamento considera a atuação solidária entre as camadas e não contempla integralmente os efeitos das ligações, das emendas e das imperfeições construtivas. Além disso, não foi realizada uma campanha experimental destinada à validação das estimativas de resistência ou à previsão da carga de ruptura das pontes construídas.
 
-Dessa forma, em resposta à questão de pesquisa que norteou este estudo, demonstrou-se que a integração entre modelos do \acrshort{FTOOL}, análise estrutural e pré-dimensionamento de pontes de palitos em ambiente web pode ser alcançada por meio de um fluxo encadeado que combina um parser de arquivos \texttt{.ftl} com normalização para o \gls{SI}, a solução estrutural programática via anaStruct, rotinas iterativas próprias de verificação de tração, compressão e esbeltez e a execução local dessas rotinas em Python no navegador por meio de Pyodide e Web Worker. Considera-se, assim, que o objetivo geral e os cinco objetivos específicos do trabalho foram alcançados no escopo proposto, disponibilizando um recurso funcional de apoio à análise e à estimativa de material no contexto da \acrshort{CP3}.
+Dessa forma, em resposta à questão de pesquisa que norteou este estudo, demonstrou-se que a integração entre modelos do \acrshort{FTOOL}, análise estrutural e pré-dimensionamento de pontes de palitos em ambiente web pode ser alcançada por meio de um fluxo encadeado que combina um \textit{parser} de arquivos \texttt{.ftl} com normalização para o \gls{SI}, a solução estrutural programática via anaStruct, rotinas iterativas próprias de verificação de tração, compressão e esbeltez e a execução local dessas rotinas em Python no navegador por meio de Pyodide e \textit{Web Worker}. Considera-se, assim, que o objetivo geral e os cinco objetivos específicos do trabalho foram alcançados no escopo proposto, disponibilizando um recurso funcional de apoio à análise e à estimativa de material no contexto da \acrshort{CP3}.
 
 \section{Trabalhos futuros}
 \label{sec:trabalhos-futuros}
