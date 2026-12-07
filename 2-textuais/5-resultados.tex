@@ -1,7 +1,7 @@
 \chapter{Resultados}
 \label{cap:resultados}
 
-Este capítulo apresenta e discute os resultados obtidos com o desenvolvimento da ferramenta proposta, considerando as etapas de interpretação dos arquivos \texttt{.ftl}, análise estrutural, pré-dimensionamento das barras e integração dos módulos em uma aplicação web. A avaliação busca verificar a consistência dos resultados produzidos e demonstrar a aplicação da solução desenvolvida no contexto de pontes treliçadas de palitos de picolé.
+Este capítulo apresenta e discute os resultados da verificação e da integração da ferramenta desenvolvida, avaliando o comportamento, a consistência numérica e o encadeamento entre a interpretação dos arquivos \texttt{.ftl}, a análise estrutural, o pré-dimensionamento das barras e a interface web. A avaliação combina a execução integral da suíte de 36 testes automatizados sobre múltiplos modelos estruturais (sintetizada no Quadro~\ref{qua:sintese-testes}) com um caso de aplicação ilustrativo baseado em uma ponte treliçada de palitos de picolé (\texttt{ponte.ftl}), empregado para demonstrar o fluxo computacional ponta a ponta e subsidiar a comparação com uma planilha eletrônica preexistente.
 
 Inicialmente, são apresentados os resultados da interpretação dos arquivos produzidos pelo \acrshort{FTOOL}, verificando a reconstrução das informações geométricas e estruturais. Em seguida, os resultados da análise estrutural são comparados com valores de referência, permitindo avaliar a correspondência entre os modelos processados e os esforços obtidos.
 
@@ -12,7 +12,7 @@ Por fim, é apresentada uma comparação entre o procedimento de pré-dimensiona
 \section{Verificação da interpretação dos arquivos \texttt{.ftl}}
 \label{sec:resultados-parser}
 
-A verificação da interpretação dos arquivos \texttt{.ftl} foi realizada a partir de um modelo estrutural elaborado no \acrshort{FTOOL}, denominado \texttt{ponte.ftl}, disponibilizado publicamente juntamente com o código-fonte e os arquivos de teste no repositório do projeto\footnote{Disponível em: \url{https://github.com/aliranTi/ftool-parser-python}.}. O modelo corresponde a uma ponte treliçada de palitos de picolé construída fisicamente e posteriormente submetida a ensaio de carregamento até a ruptura. Sua utilização permite manter uma referência comum entre as etapas de interpretação, análise estrutural e pré-dimensionamento, além de possibilitar, posteriormente, a discussão dos resultados experimentais.
+A verificação da interpretação dos arquivos \texttt{.ftl} foi demonstrada a partir de um caso de aplicação ilustrativo elaborado no \acrshort{FTOOL}, denominado \texttt{ponte.ftl}, disponibilizado publicamente juntamente com o código-fonte e os demais arquivos de teste da suíte no repositório do projeto\footnote{Disponível em: \url{https://github.com/aliranTi/ftool-parser-python}.}. O modelo corresponde a uma ponte treliçada de palitos de picolé construída fisicamente e posteriormente submetida a ensaio de carregamento até a ruptura. Sua adoção como caso de aplicação permite manter uma referência comum entre as etapas de interpretação, análise estrutural e pré-dimensionamento, além de possibilitar, posteriormente, a contextualização frente ao ensaio experimental.
 
 Inicialmente, avaliou-se a capacidade do \textit{parser} de identificar e reconstruir as informações armazenadas no arquivo, incluindo nós, barras, propriedades dos materiais e das seções transversais, condições de apoio e carregamentos. Para o modelo analisado, os testes automatizados estabelecem como referência a identificação de 10 nós e 19 barras.
 
@@ -47,7 +47,7 @@ Os resultados da interpretação são utilizados na etapa seguinte para a constr
 \section{Verificação da análise estrutural}
 \label{sec:resultados-analise}
 
-A verificação da análise estrutural foi realizada por meio da comparação entre os esforços axiais obtidos no \acrshort{FTOOL} e aqueles calculados pela ferramenta desenvolvida, utilizando a biblioteca anaStruct. Para essa avaliação, foi empregado o modelo da ponte apresentado na seção anterior, composto por 10 nós e 19 barras.
+A verificação da análise estrutural foi realizada por meio da comparação entre os esforços axiais obtidos no \acrshort{FTOOL} e aqueles calculados pela ferramenta desenvolvida, utilizando a biblioteca anaStruct. Além dos modelos multi-estrutura avaliados na suíte automatizada, empregou-se para a comparação detalhada barra a barra o caso de aplicação ilustrativo (\texttt{ponte.ftl}) apresentado na seção anterior, composto por 10 nós e 19 barras.
 
 O modelo analisado representa uma única face da ponte treliçada, submetida a um carregamento vertical de 2,00 kN (2000 N). Portanto, os esforços axiais, deslocamentos e reações de apoio obtidos correspondem exclusivamente à face representada no modelo, não devendo ser interpretados como resultados da estrutura tridimensional completa.
 
@@ -169,7 +169,7 @@ Ressalta-se que a comparação estrutural apresentada para a ponte corresponde a
 \section{Resultados do pré-dimensionamento}
 \label{sec:resultados-pre-dimensionamento}
 
-Após a verificação dos resultados da análise estrutural, os esforços axiais obtidos para as barras do modelo \texttt{ponte.ftl} foram utilizados nas rotinas de pré-dimensionamento desenvolvidas neste trabalho, adotando-se os parâmetros de referência listados na Tabela~\ref{tab:parametros-pre-dimensionamento}. Essa etapa teve como objetivo estimar a quantidade de camadas necessária para cada elemento, considerando as solicitações de tração e compressão, os critérios de estabilidade e o padrão construtivo adotado. No relatório de pré-dimensionamento e nas representações gráficas geradas pela ferramenta, as 19 barras são identificadas sequencialmente de \texttt{m1} a \texttt{m19}, correspondendo aos identificadores originais \texttt{m79} a \texttt{m97} do \acrshort{FTOOL} segundo a relação \(\mathrm{m}_i \leftrightarrow \mathrm{m}_{78+i}\) (por exemplo, \texttt{m4} corresponde a \texttt{m82}, \texttt{m8} a \texttt{m86}, \texttt{m9} a \texttt{m87} e \texttt{m11} a \texttt{m89}).
+Após a verificação dos resultados da análise estrutural, os esforços axiais obtidos pela ferramenta no caso de aplicação ilustrativo (\texttt{ponte.ftl}) foram processados pelas rotinas de pré-dimensionamento desenvolvidas neste trabalho, adotando-se os parâmetros de referência listados na Tabela~\ref{tab:parametros-pre-dimensionamento}. Essa etapa teve como objetivo demonstrar o comportamento das rotinas na estimativa da quantidade de camadas necessária para cada elemento, considerando as solicitações de tração e compressão, os critérios de estabilidade e o padrão construtivo adotado. No relatório de pré-dimensionamento e nas representações gráficas geradas pela ferramenta, as 19 barras são identificadas sequencialmente de \texttt{m1} a \texttt{m19}, correspondendo aos identificadores originais \texttt{m79} a \texttt{m97} do \acrshort{FTOOL} segundo a relação \(\mathrm{m}_i \leftrightarrow \mathrm{m}_{78+i}\) (por exemplo, \texttt{m4} corresponde a \texttt{m82}, \texttt{m8} a \texttt{m86}, \texttt{m9} a \texttt{m87} e \texttt{m11} a \texttt{m89}).
 
 As verificações foram realizadas com base nas propriedades geométricas e mecânicas configuradas na ferramenta. Para as barras tracionadas, foi considerada a resistência à tração paralela às fibras, enquanto as barras comprimidas foram avaliadas quanto à resistência e à estabilidade nos dois eixos principais da seção transversal.
 
@@ -206,20 +206,19 @@ Os resultados de referência do processamento são apresentados na Tabela~\ref{t
 
 \begin{table}[H]
     \centering
-    \caption{Resumo dos resultados do pré-dimensionamento
-    do modelo analisado.}
+    \caption{Resumo dos resultados produzidos pela ferramenta no caso de aplicação ilustrativo (\texttt{ponte.ftl}).}
     \label{tab:resultado-palitos}
-    \begin{tabular}{lr}
+    \begin{tabular}{lrl}
         \hline
-        \textbf{Grandeza} & \textbf{Valor} \\
+        \textbf{Grandeza} & \textbf{Valor} & \textbf{Unidade} \\
         \hline
-        Quantidade de barras & 19 \\
-        Soma das camadas das barras & 154 \\
-        Quantidade estimada de palitos no modelo & 430 \\
-        Estimativa para duas faces idênticas & 860 \\
-        Mínimo construtivo por barra & 3 \\
-        Comprimento comercial do palito (mm) & 115 \\
-        Sobreposição padrão nas emendas (mm) & 0 \\
+        Quantidade de barras analisadas & 19 & barras \\
+        Soma das camadas das barras & 154 & camadas \\
+        Quantidade estimada de palitos (uma face) & 430 & palitos \\
+        Estimativa para duas faces idênticas & 860 & palitos \\
+        Mínimo construtivo por barra & 3 & camadas \\
+        Comprimento comercial do palito & 115 & mm \\
+        Sobreposição padrão nas emendas & 0 & mm \\
         \hline
     \end{tabular}
     \fonte{Elaborado pelo autor (2026).}
@@ -238,7 +237,7 @@ Um roteiro para reprodução das etapas de importação, análise e pré-dimensi
 \section{Aplicação web e integração dos módulos}
 \label{sec:resultados-aplicacao-web}
 
-A integração das rotinas de interpretação, análise estrutural e pré-dimensionamento resultou em uma aplicação web que permite executar as principais funcionalidades da ferramenta diretamente pelo navegador. A interface reúne as etapas de processamento em um único ambiente, desde a importação do modelo estrutural até a apresentação dos resultados.
+Em cumprimento ao objetivo de disponibilizar os módulos computacionais em ambiente executável no navegador, desenvolveu-se uma aplicação web que integra as rotinas de interpretação, análise estrutural e pré-dimensionamento. A interface reúne as etapas de processamento em um único ambiente, desde a importação do modelo estrutural até a apresentação dos resultados.
 
 A Figura~\ref{fig:web-interface-inicial} apresenta a página inicial da aplicação, na qual são disponibilizados o campo de importação dos arquivos \texttt{.ftl} e uma descrição das principais etapas do processamento. A organização da interface busca orientar o usuário ao longo do procedimento, compreendendo a importação da estrutura, a análise dos esforços e o pré-dimensionamento das barras.
 
@@ -392,8 +391,7 @@ A Tabela~\ref{tab:comparacao-totais} sintetiza os resultados globais apresentado
 
 \begin{table}[H]
     \centering
-    \caption{Comparação das estimativas de palitos
-    para o modelo analisado.}
+    \caption{Comparação das estimativas de palitos no caso de aplicação ilustrativo (\texttt{ponte.ftl}).}
     \label{tab:comparacao-totais}
     \begin{tabular}{p{6cm}r r}
         \hline
@@ -403,9 +401,9 @@ A Tabela~\ref{tab:comparacao-totais} sintetiza os resultados globais apresentado
         \hline
         Barras analisadas & 19 & 19 \\
         Palitos estimados para uma face
-            & 8646,48 & 430 \\
+            & 8647,9 & 430 \\
         Palitos estimados para duas faces
-            & 17292,97 & 860 \\
+            & 17295,8 & 860 \\
         \hline
     \end{tabular}
     \fonte{Elaborado pelo autor (2026).}
@@ -413,7 +411,7 @@ A Tabela~\ref{tab:comparacao-totais} sintetiza os resultados globais apresentado
 
 Os valores apresentados demonstram diferenças expressivas entre as estimativas, mesmo após a padronização do comprimento comercial de 115 mm. Entretanto, as quantidades não representam uma comparação sob condições integralmente equivalentes, pois persistem diferenças nos critérios de dimensionamento, nas propriedades geométricas e resistentes e nas regras de contabilização do material. Assim, a diferença entre os totais não pode ser atribuída exclusivamente à formulação da área da seção transversal.
 
-Além disso, os valores fracionários obtidos pela planilha representam uma estimativa contínua do comprimento total de palitos, enquanto os valores da ferramenta correspondem à soma de quantidades inteiras estimadas para cada barra. Dessa forma, a diferença entre os totais não deve ser interpretada isoladamente como medida de precisão ou de eficiência estrutural.
+Além disso, os valores fracionários exibidos na Figura~\ref{fig:planilha-comparacao} e reproduzidos na Tabela~\ref{tab:comparacao-totais} (\(8647,9\) para uma face e \(17295,8\) para duas faces, correspondentes aos resultados exatos \(8647,88\) e \(17295,76\) da Equação~\ref{eq:total-planilha} arredondados a uma casa decimal na planilha) representam uma estimativa contínua do comprimento acumulado de palitos somada à folga global de 10\% e amplificada pela área quadrática em \(n_1^2\), enquanto os valores da ferramenta (\(430\) e \(860\)) correspondem à soma de quantidades inteiras estimadas individualmente para cada barra. Dessa forma, a diferença entre os totais não deve ser interpretada isoladamente como medida de precisão ou de eficiência estrutural.
 
 As estimativas apresentadas para duas faces correspondem à duplicação dos resultados obtidos para a face analisada. Essa aproximação pressupõe duas faces com composição equivalente e não contempla, necessariamente, os elementos adicionais de ligação e travamento transversal presentes em uma ponte tridimensional.
 
@@ -434,13 +432,13 @@ Em síntese, a comparação demonstra que as discrepâncias entre os dois proced
 
 Embora os resultados apresentados nas seções anteriores demonstrem a integração das etapas de interpretação, análise estrutural e pré-dimensionamento, a ferramenta desenvolvida apresenta limitações relacionadas às hipóteses de modelagem, às propriedades dos materiais e à representação do comportamento físico das pontes construídas com palitos de picolé.
 
-A primeira limitação está relacionada à representação estrutural bidimensional. Os modelos utilizados na análise correspondem a uma face da ponte, não sendo considerados diretamente os efeitos decorrentes do comportamento tridimensional da estrutura completa. Dessa forma, a contribuição dos elementos de ligação transversal, a distribuição efetiva dos carregamentos entre as faces e possíveis instabilidades fora do plano não são avaliadas integralmente.
+A primeira limitação está relacionada à representação estrutural bidimensional, recorte deliberado de escopo decorrente da adoção de modelos planos do \acrshort{FTOOL} e da biblioteca anaStruct (ambos estritamente bidimensionais). Os modelos utilizados na análise correspondem a uma face da ponte, não sendo considerados diretamente os efeitos decorrentes do comportamento tridimensional da estrutura completa. Dessa forma, a contribuição dos elementos de ligação transversal, a distribuição efetiva dos carregamentos entre as faces e possíveis instabilidades fora do plano não são avaliadas integralmente, sendo a ampliação para modelagem espacial indicada como continuidade na Seção~\ref{sec:trabalhos-futuros}.
 
 Outra limitação está associada às propriedades mecânicas dos palitos. Os parâmetros utilizados nas verificações de resistência e estabilidade correspondem a valores adotados para o cálculo, não tendo sido determinados por meio de ensaios experimentais específicos com os materiais empregados na construção da ponte. Consequentemente, variações naturais da madeira, defeitos dos palitos e diferenças entre lotes podem produzir comportamentos distintos daqueles previstos pelo modelo.
 
 No pré-dimensionamento, as camadas de palitos são consideradas integralmente solidárias, formando uma seção transversal equivalente. Essa hipótese desconsidera possíveis deslocamentos relativos entre os elementos, imperfeições de colagem e alterações na rigidez decorrentes das emendas. A influência da resistência do adesivo e dos mecanismos de falha das ligações também não é avaliada diretamente pelas rotinas implementadas.
 
-A estimativa da quantidade de palitos constitui outra simplificação. O cálculo considera o comprimento das barras, a quantidade de camadas e a sobreposição configurada para as emendas, mas não contempla automaticamente perdas de material durante o corte e a montagem, palitos descartados por defeitos ou elementos adicionais necessários à construção da estrutura completa. Assim, os quantitativos apresentados representam estimativas de material para as barras analisadas, e não uma lista definitiva de consumo na fabricação.
+A estimativa da quantidade de palitos constitui outra simplificação, adotada porque a ferramenta tem como finalidade fornecer um indicador determinístico e comparável de pré-dimensionamento diretamente a partir da geometria bidimensional exportada pelo \acrshort{FTOOL}. Fatores artesanais de execução — como taxas de refugo por defeitos na madeira, perdas durante o corte e a montagem e detalhes construtivos tridimensionais de travamento transversal — variam significativamente entre equipes e não podem ser parametrizados de forma determinística no modelo plano. Assim, o cálculo considera o comprimento das barras, a quantidade de camadas e a sobreposição configurada para as emendas, de modo que os quantitativos apresentados representam estimativas de material para as barras analisadas, e não uma lista definitiva de consumo na fabricação.
 
 Também existem limitações relacionadas ao pré-dimensionamento dos elementos comprimidos. As verificações de estabilidade são realizadas a partir de propriedades geométricas equivalentes e parâmetros normativos adotados como referência. Entretanto, a aplicação desses critérios a elementos compostos por palitos colados envolve hipóteses simplificadoras, especialmente quanto à rigidez das ligações e ao comportamento conjunto das camadas.
 
@@ -448,4 +446,4 @@ Quanto à interpretação dos arquivos \texttt{.ftl}, a implementação foi dese
 
 Por fim, as verificações realizadas neste trabalho concentram-se na consistência da interpretação, na correspondência dos resultados de análise estrutural e no comportamento das rotinas de pré-dimensionamento diante dos critérios implementados. Embora tenha sido apresentado um resultado experimental de uma ponte previamente construída, não foi realizada uma campanha de ensaios destinada à validação das estimativas de resistência ou à previsão da carga de ruptura das estruturas.
 
-Portanto, a principal contribuição deste trabalho consiste na automatização integrada do fluxo computacional entre modelos do \acrshort{FTOOL}, análise estrutural e pré-dimensionamento iterativo de barras de palitos em uma aplicação web acessível pelo navegador. No âmbito prático do projeto estrutural, contudo, a ferramenta deve ser compreendida como um recurso de apoio à decisão: seus resultados fornecem estimativas baseadas nas hipóteses e nos parâmetros adotados, não substituindo a caracterização experimental das propriedades dos materiais nem o ensaio físico das pontes construídas.
+Portanto, a principal contribuição tecnológica deste trabalho — a serviço do apoio à decisão no projeto de pontes da \acrshort{CP3} — consiste na automatização integrada do fluxo computacional entre modelos do \acrshort{FTOOL}, análise estrutural e pré-dimensionamento iterativo de barras de palitos em uma aplicação web de acesso direto pelo navegador. No âmbito prático do projeto estrutural, contudo, a ferramenta deve ser compreendida como um recurso de apoio à decisão: seus resultados fornecem estimativas baseadas nas hipóteses e nos parâmetros adotados, não substituindo a caracterização experimental das propriedades dos materiais nem o ensaio físico das pontes construídas.
