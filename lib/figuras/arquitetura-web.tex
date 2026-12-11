@@ -20,12 +20,12 @@
     below=1.4cm of interface,
     font=\small\bfseries
 ] (workertitle) {
-    Web Worker + Pyodide (Python via WebAssembly)
+    \textit{Web Worker} + Pyodide (Python via \textit{WebAssembly})
 };
 
 % Módulos internos
 \node[blocoPequeno, below=0.45cm of workertitle] (parser) {
-    1. Parser \texttt{.ftl} (em memória)
+    1. \textit{Parser} \texttt{.ftl} (em memória)
 };
 
 \node[blocoPequeno, below=of parser] (anastruct) {
@@ -58,7 +58,7 @@
 \draw[fluxo] (entrada) -- (interface);
 
 \draw[fluxo] (interface) --
-    node[right, font=\scriptsize] {Payload \glsentryshort{JSON}}
+    node[right, font=\scriptsize] {\textit{Payload} \glsentryshort{JSON}}
     (workerbox.north);
 
 \draw[fluxo] (parser) -- (anastruct);

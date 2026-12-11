@@ -278,6 +278,22 @@
 \newcommand{\UFERSAtab}[3]{\IBGEtab{#1}{#2}{#3}}
 \newcommand{\UFERSAqua}[3]{\IBGEtab{#1}{#2}{#3}}
 
+% Borda preta fina para imagens (0pt de folga) e diagramas TikZ (8pt de folga)
+\newcommand{\bordaimagem}[1]{%
+	\begingroup
+	\setlength{\fboxsep}{0pt}%
+	\setlength{\fboxrule}{0.5pt}%
+	\fbox{#1}%
+	\endgroup
+}
+\newcommand{\bordadiagrama}[1]{%
+	\begingroup
+	\setlength{\fboxsep}{8pt}%
+	\setlength{\fboxrule}{0.5pt}%
+	\fbox{#1}%
+	\endgroup
+}
+
 % Ambiente para alineas e e subalineas (incisos) com ponto
 \newlist{alineascomponto}{itemize}{2}
 \setlist[alineascomponto,1]{label={$\bullet$},topsep=0pt,itemsep=0pt,leftmargin=\parindent+\labelwidth-\labelsep}%
@@ -510,7 +526,7 @@
 		\MakeUppercase{\imprimiries} \\
 		\MakeUppercase{\imprimircentro} \\
 		\MakeUppercase{\imprimirdepartamento} \\
-		\MakeUppercase{Curso \imprimirgraduacaoem} \\
+		\MakeUppercase{Curso Bacharelado \imprimirgraduacaoem} \\
 
 		\vspace{\onelineskip}
 
@@ -816,25 +832,32 @@
 %%          Ficha Catalografica        %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand{\imprimirfichacatalografica}[1]{
-	\includepdf[pages=1]{#1} %
+\newcommand{\imprimirfichacatalografica}[1]{%
+	\includepdf[pages=1]{#1}%
+	\addtocounter{page}{-1}% Verso da folha de rosto não conta como folha (ABNT NBR 14724)
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%               Resumo                %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand{\palavraschave}[1]{ %
-	\vspace{\onelineskip} 
-	\noindent \textbf{Palavras-chave:} #1%
+\newlength{\ufersakwlen}
+
+\newcommand{\palavraschave}[1]{%
+	\vspace{\onelineskip}%
+	\settowidth{\ufersakwlen}{\textbf{Palavras-chave:} }%
+	\par\noindent\hangindent=\ufersakwlen\hangafter=1%
+	\textbf{Palavras-chave:} #1\par%
 	\hypersetup{%
-		pdfborder = {0 0 0}
-	}
+		pdfborder = {0 0 0}%
+	}%
 }
 
-\newcommand{\keywords}[1]{ %
-	\vspace{\onelineskip} 
-	\noindent \textbf{Keywords:} #1%
+\newcommand{\keywords}[1]{%
+	\vspace{\onelineskip}%
+	\settowidth{\ufersakwlen}{\textbf{Keywords:} }%
+	\par\noindent\hangindent=\ufersakwlen\hangafter=1%
+	\textbf{Keywords:} #1\par%
 }
 
 \newcommand{\imprimirresumo}[1]{ %
@@ -1085,7 +1108,9 @@
 	\apendices %
 	% Coloca o negrito da palavra "Apêndice"
 	\PRIVATEapendiceconfig{\bfseries\apendicename}{\bfseries\apendicesname} %
-	
+	% Alinha o apêndice no Sumário com os títulos (4em) e inclui o traço (APÊNDICE A -- TÍTULO)
+	\addtocontents{toc}{\protect\cftsetindents{chapter}{4em}{2em}}%
+	\addtocontents{toc}{\protect\renewcommand*{\protect\cftchapteraftersnum}{\hfill\textendash\hfill}}%
 }
 
 % Correcao do problema de espacamento entre as palavras
@@ -1184,8 +1209,8 @@
 }
 
 % Modifica o espaçamento no sumario
-% Nao ha espacos
-% \cftsetindents{chapter}{0em}{4em}
+% Alinha todos os títulos (capítulos, seções, subseções, Referências e Apêndice) na mesma coluna (4em)
+\cftsetindents{chapter}{0em}{4em}
 \cftsetindents{section}{0em}{4em}
 \cftsetindents{subsection}{0em}{4em}
 \cftsetindents{subsubsection}{0em}{4em}

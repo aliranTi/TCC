@@ -65,7 +65,7 @@
 \local{Pau dos Ferros}
 
 % Exemplo: \dataaprovacao{08 / 10 / 2025}
-\dataaprovacao{\underline{  }}
+\dataaprovacao{02 de dezembro de 2026}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%           Informação sobre o Orientador         %%
@@ -164,7 +164,8 @@
 	\input{2-textuais/6-conclusao}
 	
 	%Elementos pós-textuais	
- \bibliographystyle{lib/abntex2-alf}
+	\addtocontents{toc}{\protect\cftsetindents{chapter}{4em}{0em}}
+	\bibliographystyle{lib/abntex2-alf}
 	\bibliography{3-pos-textuais/referencias}
 
 	 \imprimirapendices

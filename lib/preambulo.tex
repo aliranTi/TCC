@@ -22,7 +22,7 @@
 
 \usepackage[font={singlespacing},format=plain,skip=0pt,singlelinecheck = false]{caption}            % Altera o comportamento da tag caption
 
-\usepackage[alf, abnt-emphasize=bf, recuo=0cm, abnt-etal-cite=3, abnt-etal-list=0, abnt-etal-text=it]{abntex2cite}  % Citações padrão ABNT
+\usepackage[alf, abnt-emphasize=bf, recuo=0cm, abnt-etal-cite=3, abnt-etal-list=3, abnt-etal-text=it]{abntex2cite}  % Citações padrão ABNT
 %\usepackage[bottom]{footmisc}                      % Mantém as notas de rodapé sempre na mesma posição
 %\usepackage{times}                                 % Usa a fonte Times
 %%%%%%%%%%%%%%%%%%% AVISO %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -33,6 +33,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage{mathptmx}         % Usa a fonte Times New Roman			%\usepackage{lmodern}         % Usa a fonte Latin Modern
+% Padronização de fonte única (Times New Roman) para \texttt e \url
+\renewcommand{\ttdefault}{\rmdefault}
+\AtBeginDocument{\urlstyle{same}}
 %\usepackage{subfig}          % Posicionamento de figuras
 %\usepackage{scalefnt}        % Permite redimensionar tamanho da fonte
 %\usepackage{color, colortbl} % Comandos de cores
@@ -50,7 +53,7 @@
 \usepackage{float}
 \usepackage{setspace}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric}
 
 \tikzset{
     bloco/.style={

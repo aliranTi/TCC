@@ -19,21 +19,27 @@ Inicialmente, avaliou-se a capacidade do \textit{parser} de identificar e recons
 A Figura~\ref{fig:ponte-ftool} apresenta o modelo estrutural original no \acrshort{FTOOL}. Nessa representação, observam-se a geometria geral da ponte, a disposição das barras e a configuração adotada para o modelo utilizado nesta pesquisa.
 
 \begin{figure}[H]
-    \centering
-    \caption{Modelo estrutural da ponte no \acrshort{FTOOL}.}
-    \label{fig:ponte-ftool}
-    \includegraphics[width=.85\textwidth]{lib/figuras/ponte-ftool}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAfig{%
+        \caption{Modelo estrutural da ponte no \acrshort{FTOOL}.}%
+        \label{fig:ponte-ftool}%
+    }{%
+        \bordaimagem{\includegraphics[width=.85\textwidth]{lib/figuras/ponte-ftool}}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{figure}
 
 A Figura~\ref{fig:ponte-reconstruida} apresenta a geometria reconstruída pela ferramenta desenvolvida a partir da interpretação do arquivo \texttt{ponte.ftl}. Essa visualização corresponde ao modelo obtido computacionalmente após a leitura e a organização das informações estruturais contidas no arquivo.
 
 \begin{figure}[H]
-    \centering
-    \caption{Geometria reconstruída pela ferramenta a partir do arquivo \texttt{ponte.ftl}.}
-    \label{fig:ponte-reconstruida}
-    \includegraphics[width=.85\textwidth]{lib/figuras/ponte-reconstruida}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAfig{%
+        \caption{Geometria reconstruída pela ferramenta a partir do arquivo \texttt{ponte.ftl}.}%
+        \label{fig:ponte-reconstruida}%
+    }{%
+        \bordaimagem{\includegraphics[width=.85\textwidth]{lib/figuras/ponte-reconstruida}}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{figure}
 
 A comparação entre as Figuras~\ref{fig:ponte-ftool} e \ref{fig:ponte-reconstruida} indica correspondência entre a geometria original definida no \acrshort{FTOOL} e o modelo reconstruído pela ferramenta. Essa equivalência é observada na configuração global da estrutura, na disposição dos elementos e na conectividade entre os nós e as barras, evidenciando que a interpretação do arquivo fornece uma representação compatível com o modelo estrutural de origem.
@@ -56,24 +62,27 @@ Para assegurar a comparabilidade, foram consideradas as mesmas condições de ca
 A Figura~\ref{fig:axial-ftool} apresenta o diagrama de esforços axiais obtido no \acrshort{FTOOL}.
 
 \begin{figure}[H]
-    \centering
-    \caption{Diagrama de esforços normais da ponte no \acrshort{FTOOL}.}
-    \label{fig:axial-ftool}
-    \includegraphics[width=0.85\textwidth]
-        {lib/figuras/axial-ftool}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAfig{%
+        \caption{Diagrama de esforços normais da ponte no \acrshort{FTOOL}.}%
+        \label{fig:axial-ftool}%
+    }{%
+        \bordaimagem{\includegraphics[width=0.85\textwidth]{lib/figuras/axial-ftool}}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{figure}
 
 A Figura~\ref{fig:axial-ferramenta} apresenta o diagrama correspondente produzido pela ferramenta desenvolvida, a partir dos resultados da análise realizada com a biblioteca anaStruct.
 
 \begin{figure}[H]
-    \centering
-    \caption{Diagrama de esforços normais produzido pela
-    ferramenta desenvolvida.}
-    \label{fig:axial-ferramenta}
-    \includegraphics[width=0.85\textwidth]
-        {lib/figuras/axial-ferramenta}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAfig{%
+        \caption{Diagrama de esforços normais produzido pela ferramenta desenvolvida.}%
+        \label{fig:axial-ferramenta}%
+    }{%
+        \bordaimagem{\includegraphics[width=0.85\textwidth]{lib/figuras/axial-ferramenta}}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{figure}
 
 A comparação numérica foi realizada a partir dos esforços axiais apresentados pelos dois programas. Para cada barra, foi calculada a diferença absoluta entre o resultado obtido no \acrshort{FTOOL} e aquele produzido pela ferramenta desenvolvida, conforme a Equação~\ref{eq:diferenca-esforco-axial}.
@@ -88,39 +97,41 @@ A comparação numérica foi realizada a partir dos esforços axiais apresentado
 A Tabela~\ref{tab:comparacao-esforcos-axiais} apresenta os esforços axiais e suas diferenças absolutas para as 19 barras do modelo.
 
 \begin{table}[H]
-    \centering
-    \caption{Comparação dos esforços axiais obtidos no \acrshort{FTOOL} e na ferramenta desenvolvida.}
-    \label{tab:comparacao-esforcos-axiais}
-    \small
-    \begin{tabular}{crrr}
-        \hline
-        \textbf{Barra} &
-        \textbf{FTOOL (N)} &
-        \textbf{Ferramenta (N)} &
-        \textbf{$\Delta N$ (N)} \\
-        \hline
-        m79 &  256,159 &  256,159 & 0,000 \\
-        m80 & -302,958 & -302,958 & 0,000 \\
-        m81 & -362,263 & -362,263 & 0,000 \\
-        m82 & -2012,318 & -2012,318 & 0,000 \\
-        m83 & -302,958 & -302,958 & 0,000 \\
-        m84 & -362,263 & -362,263 & 0,000 \\
-        m85 &  256,159 &  256,159 & 0,000 \\
-        m86 &  1666,667 &  1666,666 & 0,001 \\
-        m87 & -1943,651 & -1943,650 & 0,001 \\
-        m88 &  1666,667 &  1666,666 & 0,001 \\
-        m89 & -1943,651 & -1943,650 & 0,001 \\
-        m90 &  1301,708 &  1301,708 & 0,000 \\
-        m91 &  1301,708 &  1301,708 & 0,000 \\
-        m92 &  1922,825 &  1922,825 & 0,000 \\
-        m93 &  1922,825 &  1922,825 & 0,000 \\
-        m94 & -1553,384 & -1553,384 & 0,000 \\
-        m95 & -1553,384 & -1553,384 & 0,000 \\
-        m96 &  968,264 &  968,264 & 0,000 \\
-        m97 &  968,264 &  968,264 & 0,000 \\
-        \hline
-    \end{tabular}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAtab{%
+        \caption{Comparação dos esforços axiais obtidos no \acrshort{FTOOL} e na ferramenta desenvolvida.}%
+        \label{tab:comparacao-esforcos-axiais}%
+    }{%
+        \begin{tabular}{crrr}
+            \hline
+            \textbf{Barra} &
+            \textbf{FTOOL (N)} &
+            \textbf{Ferramenta (N)} &
+            \textbf{$\Delta N$ (N)} \\
+            \hline
+            m79 &  256,159 &  256,159 & 0,000 \\
+            m80 & -302,958 & -302,958 & 0,000 \\
+            m81 & -362,263 & -362,263 & 0,000 \\
+            m82 & -2012,318 & -2012,318 & 0,000 \\
+            m83 & -302,958 & -302,958 & 0,000 \\
+            m84 & -362,263 & -362,263 & 0,000 \\
+            m85 &  256,159 &  256,159 & 0,000 \\
+            m86 &  1666,667 &  1666,666 & 0,001 \\
+            m87 & -1943,651 & -1943,650 & 0,001 \\
+            m88 &  1666,667 &  1666,666 & 0,001 \\
+            m89 & -1943,651 & -1943,650 & 0,001 \\
+            m90 &  1301,708 &  1301,708 & 0,000 \\
+            m91 &  1301,708 &  1301,708 & 0,000 \\
+            m92 &  1922,825 &  1922,825 & 0,000 \\
+            m93 &  1922,825 &  1922,825 & 0,000 \\
+            m94 & -1553,384 & -1553,384 & 0,000 \\
+            m95 & -1553,384 & -1553,384 & 0,000 \\
+            m96 &  968,264 &  968,264 & 0,000 \\
+            m97 &  968,264 &  968,264 & 0,000 \\
+            \hline
+        \end{tabular}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{table}
 
 Os resultados da Tabela~\ref{tab:comparacao-esforcos-axiais} demonstram correspondência entre os esforços axiais calculados pelo \acrshort{FTOOL} e pela ferramenta desenvolvida, tanto em magnitude quanto na identificação dos elementos tracionados e comprimidos.
@@ -132,36 +143,38 @@ Essa correspondência constitui uma evidência da consistência da interpretaç�
 De forma complementar à avaliação do modelo \texttt{ponte.ftl}, a suíte de verificação da ferramenta — composta por 36 testes automatizados em \texttt{unittest} distribuídos em oito módulos de teste — foi executada integralmente sem falhas. O Quadro~\ref{qua:sintese-testes} apresenta o detalhamento de cada módulo, indicando a quantidade de casos executados, as técnicas e critérios de teste aplicados e as propriedades verificadas.
 
 \begin{quadro}[!htb]
-    \centering
-    \caption{Detalhamento da suíte de testes automatizados executada na verificação da ferramenta.}
-    \label{qua:sintese-testes}
-    \footnotesize
     \renewcommand{\arraystretch}{1.25}
     \setlength{\tabcolsep}{4.5pt}
-    \begin{tabular}{|>{\raggedright\arraybackslash}m{4.0cm}|>{\centering\arraybackslash}m{1.1cm}|>{\raggedright\arraybackslash}m{3.6cm}|>{\raggedright\arraybackslash}m{5.75cm}|}
-        \hline
-        \textbf{Módulo de teste} & \textbf{Casos} & \textbf{Técnicas e critérios} & \textbf{Principais propriedades verificadas} \\
-        \hline
-        \texttt{test\_\allowbreak rectangular\_\allowbreak sections} & 7 & Oráculo analítico; classes de equivalência; teste metamórfico & Conversão para o \gls{SI}; seção padrão (\textit{fallback}); flecha de viga em balanço (\(\delta = PL^3/(3EI)\)); equilíbrio; orientação das camadas \\
-        \hline
-        \texttt{test\_\allowbreak pyodide\_\allowbreak api} & 7 & Teste metamórfico; contrato \gls{JSON}; regressão & Equivalência entre arquivo, texto e \textit{bytes}; 10 nós e 19 barras; 154 camadas e 430 palitos; geração de SVGs válidos \\
-        \hline
-        \texttt{test\_\allowbreak analysis\_\allowbreak parameters} & 6 & Classes inválidas; teste metamórfico; valor limite & Carregamento preguiçoso; recálculo de \(A\) e \(I\); rejeição de entradas inválidas; escalonamento de rigidez (\(2E \Rightarrow \delta/2\)) \\
-        \hline
-        \texttt{test\_\allowbreak stick\_\allowbreak sizing} & 5 & Análise de valor limite (\(\lambda = 140\)); classes de equivalência & Limite inclusivo (\(139,999\); \(140,0\); \(140,001\)); esbeltez nos eixos \(x\) e \(y\); mínimo construtivo de 3 camadas \\
-        \hline
-        \texttt{test\_\allowbreak ponte\_\allowbreak 5} & 4 & Oráculo de equilíbrio; regressão & Topologia do modelo \texttt{ponte\_5.ftl}; equilíbrio global de forças e momentos; aprovação de todas as barras \\
-        \hline
-        \texttt{test\_\allowbreak ponte\_\allowbreak 5\_\allowbreak optimized} & 3 & Oráculo de equilíbrio; regressão & Preservação de conectividade e cargas; equilíbrio global; limite construtivo na geometria otimizada \\
-        \hline
-        \texttt{test\_\allowbreak axial\_\allowbreak force\_\allowbreak visualization} & 2 & Integridade visual; pré-condição inválida & Rótulos, unidades e sinais \(+\)/\(-\) por barra; exceção quando a análise estrutural não foi resolvida \\
-        \hline
-        \texttt{test\_\allowbreak displacement\_\allowbreak visualization} & 2 & Teste metamórfico de escala; caso-limite nulo & Proporcionalidade \(2\times\) na escala visual (\(0,04 \to 0,08\)); invariância sem deformação; carga nula \\
-        \hline
-        \textbf{Total} & \textbf{36} & \textbf{100\% aprovados (0 falhas)} & \textbf{Cobertura ponta a ponta: \textit{parser}, análise estrutural, pré-dimensionamento e visualização} \\
-        \hline
-    \end{tabular}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAqua{%
+        \caption{Detalhamento da suíte de testes automatizados executada na verificação da ferramenta.}%
+        \label{qua:sintese-testes}%
+    }{%
+        \begin{tabular}{|>{\raggedright\arraybackslash}m{4.0cm}|>{\centering\arraybackslash}m{1.1cm}|>{\raggedright\arraybackslash}m{3.6cm}|>{\raggedright\arraybackslash}m{5.75cm}|}
+            \hline
+            \textbf{Módulo de teste} & \textbf{Casos} & \textbf{Técnicas e critérios} & \textbf{Principais propriedades verificadas} \\
+            \hline
+            \texttt{test\_\allowbreak rectangular\_\allowbreak sections} & 7 & Oráculo analítico; classes de equivalência; teste metamórfico & Conversão para o \gls{SI}; seção padrão (\textit{fallback}); flecha de viga em balanço (\(\delta = PL^3/(3EI)\)); equilíbrio; orientação das camadas \\
+            \hline
+            \texttt{test\_\allowbreak pyodide\_\allowbreak api} & 7 & Teste metamórfico; contrato \gls{JSON}; regressão & Equivalência entre arquivo, texto e \textit{bytes}; 10 nós e 19 barras; 154 camadas e 430 palitos; geração de SVGs válidos \\
+            \hline
+            \texttt{test\_\allowbreak analysis\_\allowbreak parameters} & 6 & Classes inválidas; teste metamórfico; valor limite & Carregamento preguiçoso; recálculo de \(A\) e \(I\); rejeição de entradas inválidas; escalonamento de rigidez (\(2E \Rightarrow \delta/2\)) \\
+            \hline
+            \texttt{test\_\allowbreak stick\_\allowbreak sizing} & 5 & Análise de valor limite (\(\lambda = 140\)); classes de equivalência & Limite inclusivo (\(139,999\); \(140,0\); \(140,001\)); esbeltez nos eixos \(x\) e \(y\); mínimo construtivo de 3 camadas \\
+            \hline
+            \texttt{test\_\allowbreak ponte\_\allowbreak 5} & 4 & Oráculo de equilíbrio; regressão & Topologia do modelo \texttt{ponte\_5.ftl}; equilíbrio global de forças e momentos; aprovação de todas as barras \\
+            \hline
+            \texttt{test\_\allowbreak ponte\_\allowbreak 5\_\allowbreak optimized} & 3 & Oráculo de equilíbrio; regressão & Preservação de conectividade e cargas; equilíbrio global; limite construtivo na geometria otimizada \\
+            \hline
+            \texttt{test\_\allowbreak axial\_\allowbreak force\_\allowbreak visualization} & 2 & Integridade visual; pré-condição inválida & Rótulos, unidades e sinais \(+\)/\(-\) por barra; exceção quando a análise estrutural não foi resolvida \\
+            \hline
+            \texttt{test\_\allowbreak displacement\_\allowbreak visualization} & 2 & Teste metamórfico de escala; caso-limite nulo & Proporcionalidade \(2\times\) na escala visual (\(0,04 \to 0,08\)); invariância sem deformação; carga nula \\
+            \hline
+            \textbf{Total} & \textbf{36} & \textbf{100\% aprovados (0 falhas)} & \textbf{Cobertura ponta a ponta: \textit{parser}, análise estrutural, pré-dimensionamento e visualização} \\
+            \hline
+        \end{tabular}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{quadro}
 
 Ressalta-se que a comparação estrutural apresentada para a ponte corresponde a uma única face submetida ao carregamento vertical de \(2,00\,\mathrm{kN}\). Portanto, os resultados não representam uma validação do comportamento tridimensional da ponte construída, nem permitem determinar sua carga de ruptura experimental.
@@ -178,13 +191,14 @@ A quantidade de camadas atribuída a cada barra corresponde à condição mais r
 A Figura~\ref{fig:resultado-camadas} apresenta a distribuição das quantidades de camadas obtidas para os elementos da estrutura, permitindo identificar as barras que exigem maior quantidade de material.
 
 \begin{figure}[H]
-    \centering
-    \caption{Distribuição das quantidades de palitos e
-    camadas obtidas no pré-dimensionamento da ponte.}
-    \label{fig:resultado-camadas}
-    \includegraphics[width=0.85\textwidth]
-        {lib/figuras/resultado-camadas}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAfig{%
+        \caption{Distribuição das quantidades de palitos e camadas obtidas no pré-dimensionamento da ponte.}%
+        \label{fig:resultado-camadas}%
+    }{%
+        \bordaimagem{\includegraphics[width=0.85\textwidth]{lib/figuras/resultado-camadas}}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{figure}
 
 Observa-se que as maiores quantidades de camadas foram atribuídas a determinados elementos comprimidos, com destaque para as barras m9 e m11, que apresentaram 24 camadas e 72 palitos cada. A barra m4 também apresentou uma quantidade expressiva, com 18 camadas e 54 palitos.
@@ -205,23 +219,26 @@ Além da definição das seções compostas, a ferramenta realiza a estimativa d
 Os resultados de referência do processamento são apresentados na Tabela~\ref{tab:resultado-palitos}.
 
 \begin{table}[H]
-    \centering
-    \caption{Resumo dos resultados produzidos pela ferramenta no caso de aplicação ilustrativo (\texttt{ponte.ftl}).}
-    \label{tab:resultado-palitos}
-    \begin{tabular}{lrl}
-        \hline
-        \textbf{Grandeza} & \textbf{Valor} & \textbf{Unidade} \\
-        \hline
-        Quantidade de barras analisadas & 19 & barras \\
-        Soma das camadas das barras & 154 & camadas \\
-        Quantidade estimada de palitos (uma face) & 430 & palitos \\
-        Estimativa para duas faces idênticas & 860 & palitos \\
-        Mínimo construtivo por barra & 3 & camadas \\
-        Comprimento comercial do palito & 115 & mm \\
-        Sobreposição padrão nas emendas & 0 & mm \\
-        \hline
-    \end{tabular}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAtab{%
+        \caption{Resumo dos resultados produzidos pela ferramenta no caso de aplicação ilustrativo (\texttt{ponte.ftl}).}%
+        \label{tab:resultado-palitos}%
+    }{%
+        \begin{tabular}{lrl}
+            \hline
+            \textbf{Grandeza} & \textbf{Valor} & \textbf{Unidade} \\
+            \hline
+            Quantidade de barras analisadas & 19 & barras \\
+            Soma das camadas das barras & 154 & camadas \\
+            Quantidade estimada de palitos (uma face) & 430 & palitos \\
+            Estimativa para duas faces idênticas & 860 & palitos \\
+            Mínimo construtivo por barra & 3 & camadas \\
+            Comprimento comercial do palito & 115 & mm \\
+            Sobreposição padrão nas emendas & 0 & mm \\
+            \hline
+        \end{tabular}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{table}
 
 Os valores apresentados distinguem a quantidade de camadas necessária à composição das seções transversais da quantidade física de palitos estimada para a construção dos elementos. A soma das camadas corresponde ao total das quantidades atribuídas individualmente às barras, não representando, portanto, a quantidade de palitos comerciais utilizados.
@@ -242,12 +259,14 @@ Em cumprimento ao objetivo de disponibilizar os módulos computacionais em ambie
 A Figura~\ref{fig:web-interface-inicial} apresenta a página inicial da aplicação, na qual são disponibilizados o campo de importação dos arquivos \texttt{.ftl} e uma descrição das principais etapas do processamento. A organização da interface busca orientar o usuário ao longo do procedimento, compreendendo a importação da estrutura, a análise dos esforços e o pré-dimensionamento das barras.
 
 \begin{figure}[H]
-    \centering
-    \caption{Interface inicial da aplicação web desenvolvida.}
-    \label{fig:web-interface-inicial}
-    \includegraphics[width=0.95\textwidth]
-        {lib/figuras/web-interface-inicial}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAfig{%
+        \caption{Interface inicial da aplicação web desenvolvida.}%
+        \label{fig:web-interface-inicial}%
+    }{%
+        \bordaimagem{\includegraphics[width=0.95\textwidth]{lib/figuras/web-interface-inicial}}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{figure}
 
 Após a seleção do arquivo, a ferramenta realiza sua interpretação e apresenta uma visualização preliminar da geometria estrutural, conforme demonstrado anteriormente na Figura~\ref{fig:ponte-reconstruida}. Essa etapa permite conferir o modelo antes da execução dos cálculos.
@@ -259,13 +278,14 @@ Após a confirmação do modelo e dos parâmetros selecionados, a aplicação ex
 Para reunir essas informações, foi desenvolvida uma interface de relatório consolidado. A Figura~\ref{fig:web-relatorio} apresenta parte desse relatório, contendo indicadores-resumo e uma tabela com os resultados do processamento para cada barra da estrutura.
 
 \begin{figure}[H]
-    \centering
-    \caption{Relatório consolidado dos resultados
-    gerados pela aplicação web.}
-    \label{fig:web-relatorio}
-    \includegraphics[width=0.95\textwidth]
-        {lib/figuras/web-relatorio}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAfig{%
+        \caption{Relatório consolidado dos resultados gerados pela aplicação web.}%
+        \label{fig:web-relatorio}%
+    }{%
+        \bordaimagem{\includegraphics[width=0.95\textwidth]{lib/figuras/web-relatorio}}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{figure}
 
 O relatório reúne os resultados da análise e do pré-dimensionamento. Os indicadores mostram os totais de palitos, camadas e barras. A tabela detalha, por barra, o comprimento, as quantidades de palitos e camadas, o esforço axial e o tipo de solicitação.
@@ -286,13 +306,14 @@ Para a comparação, foi utilizada uma cópia da planilha, preenchida com os com
 A Figura~\ref{fig:planilha-comparacao} apresenta a planilha preenchida com os dados do modelo. Observa-se que o procedimento utiliza informações relativas ao comprimento e ao esforço axial das barras, além de etapas intermediárias denominadas Análise 1 e Análise 2, empregadas na estimativa da quantidade de camadas e de palitos.
 
 \begin{figure}[H]
-    \centering
-    \caption{Planilha de pré-dimensionamento preenchida
-    com os dados das barras da face analisada.}
-    \includegraphics[width=0.95\textwidth]
-        {lib/figuras/planilha-comparacao}
-    \label{fig:planilha-comparacao}
-    \fonte{Elaborado pelo autor a partir da planilha preexistente (2026).}
+    \UFERSAfig{%
+        \caption{Planilha de pré-dimensionamento preenchida com os dados das barras da face analisada.}%
+        \label{fig:planilha-comparacao}%
+    }{%
+        \bordaimagem{\includegraphics[width=0.95\textwidth]{lib/figuras/planilha-comparacao}}%
+    }{%
+        \fonte{Autoria própria a partir da planilha preexistente (2026).}%
+    }
 \end{figure}
 
 A análise das fórmulas da planilha permitiu identificar diferenças em relação ao procedimento implementado na ferramenta. Na primeira etapa, denominada Análise 1, é determinada uma quantidade inicial de elementos, a partir do esforço axial solicitante e de parâmetros de resistência previamente estabelecidos.
@@ -330,23 +351,25 @@ Em determinadas barras, a fórmula inclui ainda um acréscimo fixo de cinco unid
 A Tabela~\ref{tab:comparacao-camadas} apresenta os resultados de três barras comprimidas, selecionadas por apresentarem diferenças expressivas entre as estimativas dos dois procedimentos, mantendo a correspondência sequencial de identificadores (\texttt{m1} a \texttt{m19}) definida na Seção~\ref{sec:resultados-pre-dimensionamento}.
 
 \begin{table}[H]
-    \centering
-    \caption{Comparação da quantidade de camadas
-    estimada para barras comprimidas.}
-    \label{tab:comparacao-camadas}
-    \begin{tabular}{c c c c}
-        \hline
-        \textbf{Barra} &
-        \textbf{Esforço (N)} &
-        \textbf{Planilha} &
-        \textbf{Ferramenta} \\
-        \hline
-        m4  & $-2012,318$ & 658 & 18 \\
-        m9  & $-1943,651$ & 581 & 24 \\
-        m11 & $-1943,651$ & 581 & 24 \\
-        \hline
-    \end{tabular}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAtab{%
+        \caption{Comparação da quantidade de camadas estimada para barras comprimidas.}%
+        \label{tab:comparacao-camadas}%
+    }{%
+        \begin{tabular}{c c c c}
+            \hline
+            \textbf{Barra} &
+            \textbf{Esforço (N)} &
+            \textbf{Planilha} &
+            \textbf{Ferramenta} \\
+            \hline
+            m4  & $-2012,318$ & 658 & 18 \\
+            m9  & $-1943,651$ & 581 & 24 \\
+            m11 & $-1943,651$ & 581 & 24 \\
+            \hline
+        \end{tabular}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{table}
 
 Para exemplificar o cálculo da planilha, considera-se a barra m4, submetida a um esforço axial de compressão de aproximadamente 2012,318 N. A primeira análise resultou em 16 unidades. Considerando as dimensões de 1,85 mm e 7,84 mm, a área calculada foi de 3713,024 mm$^2$, conforme a Equação~\ref{eq:exemplo-area-planilha}.
@@ -390,23 +413,26 @@ A ferramenta desenvolvida, por sua vez, estima a quantidade inteira de palitos n
 A Tabela~\ref{tab:comparacao-totais} sintetiza os resultados globais apresentados pelos dois procedimentos.
 
 \begin{table}[H]
-    \centering
-    \caption{Comparação das estimativas de palitos no caso de aplicação ilustrativo (\texttt{ponte.ftl}).}
-    \label{tab:comparacao-totais}
-    \begin{tabular}{p{6cm}r r}
-        \hline
-        \textbf{Grandeza} &
-        \textbf{Planilha} &
-        \textbf{Ferramenta} \\
-        \hline
-        Barras analisadas & 19 & 19 \\
-        Palitos estimados para uma face
-            & 8647,9 & 430 \\
-        Palitos estimados para duas faces
-            & 17295,8 & 860 \\
-        \hline
-    \end{tabular}
-    \fonte{Elaborado pelo autor (2026).}
+    \UFERSAtab{%
+        \caption{Comparação das estimativas de palitos no caso de aplicação ilustrativo (\texttt{ponte.ftl}).}%
+        \label{tab:comparacao-totais}%
+    }{%
+        \begin{tabular}{p{6cm}r r}
+            \hline
+            \textbf{Grandeza} &
+            \textbf{Planilha} &
+            \textbf{Ferramenta} \\
+            \hline
+            Barras analisadas & 19 & 19 \\
+            Palitos estimados para uma face
+                & 8647,9 & 430 \\
+            Palitos estimados para duas faces
+                & 17295,8 & 860 \\
+            \hline
+        \end{tabular}%
+    }{%
+        \fonte{Autoria própria (2026).}%
+    }
 \end{table}
 
 Os valores apresentados demonstram diferenças expressivas entre as estimativas, mesmo após a padronização do comprimento comercial de 115 mm. Entretanto, as quantidades não representam uma comparação sob condições integralmente equivalentes, pois persistem diferenças nos critérios de dimensionamento, nas propriedades geométricas e resistentes e nas regras de contabilização do material. Assim, a diferença entre os totais não pode ser atribuída exclusivamente à formulação da área da seção transversal.

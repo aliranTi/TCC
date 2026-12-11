@@ -1,0 +1,79 @@
+\begin{tikzpicture}[
+    node distance=0.65cm,
+    every node/.style={font=\footnotesize},
+    etapa/.style={
+        rectangle,
+        rounded corners=2pt,
+        draw,
+        align=center,
+        text width=6.1cm,
+        minimum height=0.95cm,
+        inner sep=5pt
+    },
+    decisao/.style={
+        diamond,
+        aspect=2.6,
+        draw,
+        align=center,
+        inner sep=2pt
+    },
+    erro/.style={
+        rectangle,
+        rounded corners=2pt,
+        draw,
+        dashed,
+        align=center,
+        text width=3.1cm,
+        minimum height=0.85cm,
+        inner sep=4pt
+    }
+]
+
+\node[etapa] (entrada) {
+    \textbf{1. Carregamento em memória}\\
+    Seleção do arquivo \texttt{.ftl} no navegador
+};
+
+\node[decisao, below=of entrada] (validacao) {
+    Extensão, tamanho\\
+    e versão válidos?
+};
+
+\node[erro, right=1.25cm of validacao] (rejeicao) {
+    Rejeição na entrada\\
+    (mensagem de erro)
+};
+
+\node[etapa, below=of validacao] (parser) {
+    \textbf{2. Interpretação preliminar (\textit{parser})}\\
+    Topologia, prévia geométrica e parâmetros iniciais
+};
+
+\node[etapa, below=of parser] (params) {
+    \textbf{3. Parametrização e validação}\\
+    Edição não destrutiva, checagem de domínios e \glsentryshort{JSON}
+};
+
+\node[etapa, below=of params] (worker) {
+    \textbf{4. Execução acoplada (\textit{Web Worker})}\\
+    Solução na anaStruct e pré-dimensionamento iterativo
+};
+
+\node[etapa, below=of worker] (saida) {
+    \textbf{5. Pós-processamento consolidado}\\
+    Diagramas vetoriais, reações e relatório de palitos
+};
+
+% Fluxo principal
+\draw[fluxo] (entrada) -- (validacao);
+\draw[fluxo] (validacao) -- node[above, font=\scriptsize] {Não} (rejeicao);
+\draw[fluxo] (validacao) -- node[right, font=\scriptsize] {Sim} (parser);
+\draw[fluxo] (parser) -- (params);
+\draw[fluxo] (params) -- (worker);
+\draw[fluxo] (worker) -- (saida);
+
+% Laço de reparametrização (descarta resultados anteriores)
+\draw[fluxo] (saida.west) -- ++(-0.85cm,0)
+    |- node[pos=0.25, left, align=right, font=\scriptsize] {Alteração de\\parâmetros\\(descarta\\resultados)} (params.west);
+
+\end{tikzpicture}

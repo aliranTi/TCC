@@ -31,9 +31,9 @@ A investigação foi conduzida de forma experimental, por meio da criação de m
 
 Esse trabalho apresenta relação direta com a presente pesquisa por abordar a estrutura interna dos arquivos \texttt{.ftl}. Contudo, os objetivos das duas propostas são distintos. \citeonline{sanchez2026ftoolreverse} concentra-se na documentação e na manipulação programática do formato de arquivo, com destaque para a geração de modelos compatíveis com o \acrshort{FTOOL}. Nesta pesquisa, por outro lado, o arquivo \texttt{.ftl} é utilizado como entrada para a reconstrução do modelo estrutural, que posteriormente é submetido à análise e ao pré-dimensionamento das barras de palitos.
 
-Outra abordagem é apresentada por \citeonline{fairclough2021layopt}, que desenvolveram o LayOpt, uma aplicação web interativa voltada à otimização do arranjo de treliças bidimensionais. A ferramenta recebe informações relacionadas ao domínio do problema, às condições de apoio e aos carregamentos e utiliza métodos de otimização de layout e de geometria para determinar configurações estruturais de menor volume. Após a otimização, o usuário pode ainda controlar o compromisso entre a complexidade geométrica da solução e seu volume estrutural.
+Outra abordagem é apresentada por \citeonline{fairclough2021layopt}, que desenvolveram o LayOpt, uma aplicação web interativa voltada à otimização do arranjo de treliças bidimensionais. A ferramenta recebe informações relacionadas ao domínio do problema, às condições de apoio e aos carregamentos e utiliza métodos de otimização de \textit{layout} e de geometria para determinar configurações estruturais de menor volume. Após a otimização, o usuário pode ainda controlar o compromisso entre a complexidade geométrica da solução e seu volume estrutural.
 
-O LayOpt foi concebido para utilização diretamente pelo navegador em diferentes dispositivos, incluindo computadores, tablets e telefones celulares, com parte do processamento realizada por infraestrutura de computação em nuvem. Sua relação com a presente pesquisa encontra-se principalmente na disponibilização de operações sobre treliças por meio de uma interface web. Entretanto, o objetivo das ferramentas é distinto: o LayOpt busca gerar e otimizar configurações estruturais, enquanto a ferramenta desenvolvida neste trabalho parte de uma estrutura já definida pelo participante e realiza sua interpretação, análise e pré-dimensionamento.
+O LayOpt foi concebido para utilização diretamente pelo navegador em diferentes dispositivos, incluindo computadores, \textit{tablets} e telefones celulares, com parte do processamento realizada por infraestrutura de computação em nuvem. Sua relação com a presente pesquisa encontra-se principalmente na disponibilização de operações sobre treliças por meio de uma interface web. Entretanto, o objetivo das ferramentas é distinto: o LayOpt busca gerar e otimizar configurações estruturais, enquanto a ferramenta desenvolvida neste trabalho parte de uma estrutura já definida pelo participante e realiza sua interpretação, análise e pré-dimensionamento.
 
 \citeonline{mandal2026truss} desenvolveu o \textit{Professional Truss Suite}, uma aplicação web para análise de treliças bidimensionais baseada no método da rigidez direta. Desenvolvida em Python com o \textit{framework} Streamlit, a aplicação apresenta não apenas os resultados finais da análise, mas também etapas intermediárias do procedimento numérico, como as matrizes de rigidez dos elementos, a montagem da matriz global e a determinação das forças locais. A proposta busca tornar visível ao usuário o processo matemático utilizado na solução da estrutura, em contraste com ferramentas que apresentam somente os resultados finais.
 
@@ -47,33 +47,35 @@ Os trabalhos analisados abordam diferentes etapas relacionadas ao problema inves
 O Quadro~\ref{qua:comparacao-trabalhos} apresenta uma síntese das características consideradas mais relevantes para a comparação com este trabalho, indicando o escopo das pontes de palitos, o emprego do \acrshort{FTOOL} (sendo ``--'' utilizado quando o software de obtenção dos esforços não é especificado no estudo), a interpretação programática de arquivos \texttt{.ftl}, a realização de análise estrutural, o pré-dimensionamento dos elementos e a disponibilização em interface web.
 
 \begin{quadro}[htb]
-    \centering
-    \caption{Comparação entre os trabalhos relacionados}
-    \label{qua:comparacao-trabalhos}
-    \small
-    \resizebox{\textwidth}{!}{%
-    \begin{tabular}{|l|c|c|c|c|c|c|}
-        \hline
-        \textbf{Trabalho} &
-        \textbf{Palitos} &
-        \textbf{FTOOL} &
-        \textbf{Interpretação \texttt{.ftl}} &
-        \textbf{Análise} &
-        \textbf{Pré-dim.} &
-        \textbf{Web} \\
-        \hline
-        Silva et al. (2024)      & Sim & Sim & Não & Sim & Sim & Não \\
-        Lamberti et al. (2025)   & Sim & Sim & Não & Sim & Sim & Não \\
-        Silva et al. (2026)      & Sim & --  & Não & Sim & Sim & Não \\
-        Sanchez (2026)           & Não & Sim & Sim & Não & Não & Não \\
-        Dumka et al. (2025)      & Não & Não & Não & Sim & Não & Não \\
-        Fairclough et al. (2021) & Não & Não & Não & Sim & Não & Sim \\
-        Mandal (2026)            & Não & Não & Não & Sim & Não & Sim \\
-        Presente trabalho        & Sim & Sim & Sim & Sim & Sim & Sim \\
-        \hline
-    \end{tabular}%
+    \UFERSAqua{%
+        \caption{Comparação entre os trabalhos relacionados}%
+        \label{qua:comparacao-trabalhos}%
+    }{%
+        \resizebox{\textwidth}{!}{%
+        \begin{tabular}{|l|c|c|c|c|c|c|}
+            \hline
+            \textbf{Trabalho} &
+            \textbf{Palitos} &
+            \textbf{FTOOL} &
+            \textbf{Interpretação \texttt{.ftl}} &
+            \textbf{Análise} &
+            \textbf{Pré-dim.} &
+            \textbf{Web} \\
+            \hline
+            Silva et al. (2024)      & Sim & Sim & Não & Sim & Sim & Não \\
+            Lamberti et al. (2025)   & Sim & Sim & Não & Sim & Sim & Não \\
+            Silva et al. (2026)      & Sim & --  & Não & Sim & Sim & Não \\
+            Sanchez (2026)           & Não & Sim & Sim & Não & Não & Não \\
+            Dumka et al. (2025)      & Não & Não & Não & Sim & Não & Não \\
+            Fairclough et al. (2021) & Não & Não & Não & Sim & Não & Sim \\
+            Mandal (2026)            & Não & Não & Não & Sim & Não & Sim \\
+            Presente trabalho        & Sim & Sim & Sim & Sim & Sim & Sim \\
+            \hline
+        \end{tabular}%
+        }%
+    }{%
+        \fonte{Autoria própria (2026).}%
     }
-    \fonte{Elaborado pelo autor (2026).}
 \end{quadro}
 
 Entre os trabalhos analisados, não foi identificada uma proposta que reúna simultaneamente a interpretação automática de modelos armazenados em arquivos \texttt{.ftl}, sua reconstrução como modelo estrutural, a análise computacional, o pré-dimensionamento de barras de palitos e a apresentação dos resultados em uma aplicação web voltada à \acrshort{CP3}. Embora \citeonline{sanchez2026ftoolreverse} também investigue diretamente o formato \texttt{.ftl}, sua proposta concentra-se na documentação e na manipulação desse formato, não abrangendo as etapas subsequentes de análise e pré-dimensionamento consideradas nesta pesquisa.
